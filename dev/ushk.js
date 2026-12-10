@@ -14,7 +14,7 @@ var css=[
 '#ushk .k-gal{position:sticky;top:96px;min-width:0}',
 '#ushk .k-main{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:20px;background:'+C.crema+'}',
 '#ushk .k-main::-webkit-scrollbar{display:none}',
-'#ushk .k-main img{flex:0 0 100%;width:100%!important;max-width:100%!important;aspect-ratio:1/1;object-fit:cover;scroll-snap-align:start;display:block;margin:0!important}',
+'#ushk .k-main img{flex:0 0 100%;width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:1/1!important;object-fit:cover;scroll-snap-align:start;display:block;margin:0!important;position:static!important}',
 '#ushk .k-thw{display:flex;align-items:center;gap:8px;margin-top:12px}',
 '#ushk .k-th{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;flex:1;scroll-behavior:smooth;padding:2px}',
 '#ushk .k-th::-webkit-scrollbar{display:none}',
@@ -120,7 +120,7 @@ function build(){
  var AL='Calzoncito de entrenamiento UltraDries Kids';
  var gal='<div class="k-gal"><div class="k-main">'+ims.map(function(u,i){return '<img src="'+u+'" alt="'+AL+'" width="1024" height="1024" loading="'+(i?'lazy':'eager')+'">'}).join('')+'</div><div class="k-thw"><button type="button" class="k-ar l" aria-label="Foto anterior">‹</button><div class="k-th">'+ims.map(function(u,i){return '<button type="button"'+(i?'':' class="on"')+' aria-label="Foto '+(i+1)+'"><img src="'+u+'" alt="" loading="lazy"></button>'}).join('')+'</div><button type="button" class="k-ar r" aria-label="Foto siguiente">›</button></div></div>';
  var sel=0;bars.forEach(function(b,i){if(b.classList.contains('sel'))sel=i});
- var packs=bars.map(function(b,i){var tg=txt(b.querySelector('.pop')),nm=txt(b.querySelector('.nm')),qt=txt(b.querySelector('.qt')),un=txt(b.querySelector('.uni')),pr=txt(b.querySelector('.pr')),op=txt(b.querySelector('.op')),dc=txt(b.querySelector('.dc'));
+ var packs=bars.map(function(b,i){var tg=txt(b.querySelector('.pop')),nm=txt(b.querySelector('.nm')),qt=txt(b.querySelector('.qt')),un=(txt(b.querySelector('.uni')).match(/\$[\d.]+\s*c\/u/)||[txt(b.querySelector('.uni'))])[0],pr=txt(b.querySelector('.pr')),op=txt(b.querySelector('.op')),dc=txt(b.querySelector('.dc'));
   var ex=[].slice.call(b.querySelectorAll('.bl li')).map(function(l){var t=fix(txt(l));return '<li'+(/regalo/i.test(t)?' class="g"':'')+'>'+t+'</li>'}).join('');
   return '<div class="k-pk'+(i==sel?' on':'')+'" role="radio" tabindex="0" aria-checked="'+(i==sel)+'" data-i="'+i+'">'+(tg?'<span class="k-tg">'+tg+'</span>':'')+'<div class="k-tp"><span class="k-r"></span><div class="k-n"><b>'+nm+'</b><em>'+qt+'</em><small>'+un+'</small></div><div class="k-p"><b>'+pr+'</b>'+(op?'<s>'+op+'</s>':'')+(dc?'<i>'+dc+'</i>':'')+'</div></div>'+(ex?'<ul class="k-ex">'+ex+'</ul>':'')+'</div>'}).join('');
  function sl(lbl,s){return '<label><span>'+lbl+'</span><select data-for="'+s.id+'" aria-label="'+lbl+'">'+[].slice.call(s.options).filter(function(o){return o.value}).map(function(o){return '<option value="'+o.value+'"'+(o.value==s.value?' selected':'')+'>'+o.textContent.trim()+'</option>'}).join('')+'</select></label>'}
