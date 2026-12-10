@@ -101,7 +101,7 @@ var css=[
 '#ushk-st .tx b{display:block;color:'+C.noche+';font-size:14px}',
 '#ushk-st button{border:0;border-radius:12px;background:'+C.nar+';color:#fff;font-weight:800;font-size:14.5px;padding:12px 18px;font-family:inherit;cursor:pointer}',
 '@media(max-width:899px){#ushk .k-pdp{grid-template-columns:1fr;gap:18px;padding:0 0 28px}#ushk .k-gal{position:static}#ushk .k-main{border-radius:0}#ushk .k-thw{padding:0 12px}#ushk .k-th button{flex-basis:62px;height:62px}#ushk .k-info{padding:0 16px}#ushk h1{font-size:25px}#ushk .k-off b{font-size:18.5px}#ushk .k-off-c{font-size:11px;gap:4px 10px}}','#ushk .k-off b u{white-space:nowrap}',
-'@media(max-width:420px){#ushk .k-sel{gap:8px}#ushk .k-sel select{font-size:14px;padding:12px 30px 12px 11px}#ushk .k-p b{font-size:18px}#ushk .k-tp{gap:10px;padding:15px 12px 11px}#ushk .k-ex{padding-left:42px}}'
+'@media(max-width:420px){#ushk .k-n b{font-size:14px;white-space:nowrap}#ushk .k-n .cn{font-size:12.5px}#ushk .k-tp .k-r{flex-basis:18px;height:18px}#ushk .k-p b{font-size:17px!important}#ushk .k-sel{gap:8px}#ushk .k-sel select{font-size:14px;padding:12px 30px 12px 11px}#ushk .k-p b{font-size:18px}#ushk .k-tp{gap:10px;padding:15px 12px 11px}#ushk .k-ex{padding-left:42px}}'
 ].join('');
 var st=document.createElement('style');st.id='ushk-css';st.textContent=css;document.head.appendChild(st);
 if(!document.querySelector('link[href*="Fredoka"]')){var fl=document.createElement('link');fl.rel='stylesheet';fl.href='https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=DM+Sans:wght@400;500;600;700;800&display=swap';document.head.appendChild(fl)}
