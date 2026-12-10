@@ -1,6 +1,7 @@
 /* USPK — packs estilo bombacha (10-dic-2026). Colores: --pa acento, --pn texto, --pt fondo elegido, --pg fondo regalos */
 #udl-pk .bar{position:relative!important;border:1.5px solid #DDD5CF!important;border-radius:12px!important;background:#fff!important;margin:0 0 8px!important;box-shadow:none!important;overflow:visible!important;transform:none!important}
-#udl-pk .bar.sel{border:2px solid var(--pa)!important;background:var(--pt)!important}
+#udl-pk .bar:not(.sel){border:1.5px solid #DDD5CF!important}
+#udl-pk .bar.sel{border:2px solid var(--ps)!important;background:var(--pt)!important}
 #udl-pk .bar .pops{position:absolute!important;top:-10px!important;right:10px!important;left:auto!important;display:flex!important;gap:5px!important;z-index:2!important;margin:0!important}
 #udl-pk .bar .pop{font-size:9.5px!important;font-weight:800!important;letter-spacing:.04em!important;text-transform:uppercase!important;padding:3px 8px!important;border-radius:5px!important;background:var(--pa)!important;color:#fff!important;line-height:1.3!important;box-shadow:none!important;white-space:nowrap!important}
 #udl-pk .bar .pop:first-child:not(:last-child){background:var(--pn)!important}
