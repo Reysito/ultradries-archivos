@@ -1,0 +1,29 @@
+/* USPK — packs estilo bombacha (10-dic-2026). Colores: --pa acento, --pn texto, --pt fondo elegido, --pg fondo regalos */
+#udl-pk .bar{position:relative!important;border:1.5px solid #DDD5CF!important;border-radius:12px!important;background:#fff!important;margin:0 0 8px!important;box-shadow:none!important;overflow:visible!important;transform:none!important}
+#udl-pk .bar.sel{border:2px solid var(--pa)!important;background:var(--pt)!important}
+#udl-pk .bar .pops{position:absolute!important;top:-10px!important;right:10px!important;left:auto!important;display:flex!important;gap:5px!important;z-index:2!important;margin:0!important}
+#udl-pk .bar .pop{font-size:9.5px!important;font-weight:800!important;letter-spacing:.04em!important;text-transform:uppercase!important;padding:3px 8px!important;border-radius:5px!important;background:var(--pa)!important;color:#fff!important;line-height:1.3!important;box-shadow:none!important;white-space:nowrap!important}
+#udl-pk .bar .pop:first-child:not(:last-child){background:var(--pn)!important}
+#udl-pk .bar button.mn{padding:11px 12px!important;gap:11px!important;align-items:center!important;min-height:0!important}
+#udl-pk .bar .rd{width:20px!important;height:20px!important;flex:0 0 20px!important}
+#udl-pk .bar .r1,#udl-pk .bar .r2{display:flex!important;align-items:baseline!important;justify-content:space-between!important;gap:8px!important}
+#udl-pk .bar .nm{font-size:17px!important;font-weight:800!important;color:var(--pn)!important;line-height:1.25!important;text-align:left!important}
+#udl-pk .bar .nm em{font-style:normal!important;display:inline-block!important;vertical-align:2px!important;margin-left:6px!important;font-size:10.5px!important;font-weight:800!important;color:#fff!important;background:var(--pa)!important;border-radius:5px!important;padding:2px 7px!important;letter-spacing:0!important}
+#udl-pk .bar .pr{font-size:18px!important;font-weight:900!important;color:var(--pn)!important;white-space:nowrap!important}
+#udl-pk .bar .uni{font-size:12.5px!important;font-weight:600!important;color:#5a637a!important;text-align:left!important}
+#udl-pk .bar .uni b{font-weight:800!important;color:var(--pn)!important;font-size:13px!important}
+#udl-pk .bar .uni .qt{display:none!important}
+#udl-pk .bar .ov{display:block!important;text-align:right!important;white-space:nowrap!important}
+#udl-pk .bar .op{font-size:12.5px!important;font-weight:700!important;color:#c8203f!important;text-decoration:line-through!important}
+#udl-pk .bar .dc{display:none!important}
+#udl-pk .bar .bl{display:block!important;list-style:none!important;margin:0!important;padding:0 12px 9px 43px!important;border:0!important;background:none!important}
+#udl-pk .bar .bl li{display:flex!important;gap:5px!important;align-items:baseline!important;margin:0!important;padding:0!important;font-size:13px!important;line-height:1.55!important;font-weight:500!important;color:var(--pn)!important;border:0!important;background:none!important}
+#udl-pk .bar .bl li .ic{display:none!important}
+#udl-pk .bar .bl li .tk{color:var(--pn)!important;font-weight:900!important;background:none!important;width:auto!important;height:auto!important;font-size:13px!important}
+#udl-pk .bar .rg{display:flex!important;background:var(--pg)!important;color:var(--pn)!important;font-size:12px!important;font-weight:700!important;padding:6px 12px!important;gap:9px!important;border:0!important;border-top:1px solid rgba(0,0,0,.07)!important;border-radius:0!important}
+#udl-pk .bar .rg:last-child{border-radius:0 0 10px 10px!important}
+#udl-pk .bar .rg .im{width:26px!important;height:26px!important;flex:0 0 26px!important;border-radius:5px!important;background:#fff!important;font-size:14px!important;border:1px solid rgba(0,0,0,.08)!important}
+#udl-pk .bar .rg .tx{color:var(--pn)!important;font-weight:700!important}
+#udl-pk .bar .rg .tx b{font-weight:700!important;color:var(--pn)!important}
+#udl-pk .bar .rg .vl{color:#c8203f!important;text-decoration:line-through!important;font-size:11px!important;font-weight:700!important;opacity:1!important}
+@media(max-width:420px){#udl-pk .bar .nm{font-size:16px!important}#udl-pk .bar .pr{font-size:17px!important}#udl-pk .bar .bl{padding-left:12px!important}}
