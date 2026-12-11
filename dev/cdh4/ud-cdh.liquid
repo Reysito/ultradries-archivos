@@ -21,6 +21,7 @@
  {%- if s contains 'cdh_i_zinc' -%}{%- assign ii5 = m.preview_image -%}{%- endif -%}
  {%- if s contains 'cdh_i_licopeno' -%}{%- assign ii6 = m.preview_image -%}{%- endif -%}
  {%- if s contains 'cdh_i_d3' -%}{%- assign ii7 = m.preview_image -%}{%- endif -%}
+ {%- if s contains 'cdh_logo_mp' -%}{%- assign i_mp = m.preview_image -%}{%- endif -%}
  {%- if s contains 'cdh_regalo_guia' -%}{%- assign i_guia = m.preview_image -%}{%- endif -%}
  {%- if s contains 'cdh_cap_abierta' -%}{%- assign i_capab = m.preview_image -%}{%- endif -%}
  {%- if s contains 'cdh_pote' -%}{%- assign i_pote = m.preview_image -%}{%- endif -%}
@@ -321,6 +322,24 @@
  .cx-cmp .rw>div{padding:12px 8px;font-size:13.5px}
  .cx-stk{display:flex}
 }
+
+.cx-btn{border-radius:10px!important;background:linear-gradient(135deg,#c8203f,#9e1530)!important;color:#fff!important;font:800 15px Inter,sans-serif!important;letter-spacing:.6px!important;text-transform:uppercase;box-shadow:0 8px 18px rgba(200,32,63,.28)!important;min-height:54px}
+.cx-btn:hover{filter:brightness(1.06)}
+.cx-buy{margin-top:12px}
+.cx-svb{display:block!important;text-align:left!important;justify-content:flex-start!important;border:1.5px solid #d3eadb!important;background:#f0f8f3!important;color:#1b2a47!important;border-radius:10px!important;padding:11px 14px!important;font:500 14px Inter!important;margin:14px 0 0!important}
+.cx-svb b{font-weight:800}
+.cx-gar{margin-top:14px;background:#fff;border:1px solid #e9e2dc;border-radius:12px;padding:4px 14px}
+.cx-gar>div{display:flex;align-items:center;gap:14px;padding:12px 0}
+.cx-gar>div+div{border-top:1px solid #eee7e1}
+.cx-gar .ic{flex:none;width:52px;height:52px;border-radius:12px;background:#eef4f6;display:flex;align-items:center;justify-content:center}
+.cx-gar .ic svg{width:22px;height:22px}
+.cx-gar .ic.mp{background:#fff;border:1px solid #e9e2dc}.cx-gar .ic.mp img{width:40px;height:auto}
+.cx-gar p{margin:0;font-size:13.5px;line-height:1.4;color:#6b7280}.cx-gar p b{display:block;font-size:15px;color:#1b2a47;font-weight:700;margin-bottom:2px}
+.cx-cta{max-width:520px;margin:34px auto 0;text-align:center}
+.cx-cta .cx-btn{width:100%}
+.cx-cta small{display:block;margin-top:9px;font:600 12px Inter;color:#8a93a3}
+.cx-dk .cx-cta small{color:#9fb0c4}
+.cx-btn.sm{width:100%!important;max-width:520px}
 </style>
 
 <div class="cx" id="cx" data-v="{{ v.id }}" data-p="{{ v.price }}">
@@ -353,13 +372,11 @@
     <div class="ft"><select id="cx-bv" aria-label="Talle del Bóxer PRO">{%- for bv in boxer.variants -%}{%- if bv.available -%}<option value="{{ bv.id }}" data-p="{{ bv.price }}">{{ bv.title }}</option>{%- endif -%}{%- endfor -%}</select><label id="cx-bl"><input type="checkbox" id="cx-bc"> Sumar</label><span class="pp" id="cx-bp"></span></div>
    </div>
    {%- endif -%}
-   <button class="cx-btn sh" id="cx-add" type="button">Agregar al carrito</button>
    <p class="cx-svb" id="cx-sv"></p>
-   <div class="cx-pay"><span>Mercado Pago</span><span>Visa</span><span>Mastercard</span><span>Amex</span><span>6 cuotas sin interés</span></div>
-   <div class="cx-tr">
-    <div><svg viewBox="0 0 24 24"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-6h6v6"/></svg><b>Hecho acá</b>Elaborado en Argentina</div>
-    <div><svg viewBox="0 0 24 24"><path d="M1 6h14v10H1z"/><path d="M15 9h4l4 4v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><b>Envío</b>A todo el país, con seguimiento</div>
-    <div><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-4-7.5L21 3v5h-5"/></svg><b>Sin suscripción</b>Sin débitos automáticos</div>
+   <button class="cx-btn cx-buy" id="cx-add" type="button">Agregar al carrito</button>
+   <div class="cx-gar">
+    <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="#14273f"/><path d="m8.5 12 2.4 2.4 4.6-4.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><b>Garantía de 30 días</b>Comprá tranquilo: tu ControlDries tiene 30 días de garantía.</p></div>
+    <div><span class="ic mp">{%- if i_mp -%}<img src="{{ i_mp | image_url: width: 120 }}" alt="Mercado Pago" width="40" height="40">{%- endif -%}</span><p><b>Pago seguro con Mercado Pago</b>Tarjetas, cuotas y dinero en cuenta, protegido de punta a punta.</p></div>
    </div>
    <div class="cx-acc">
     <details><summary>¿Qué trae cada cápsula?</summary><p>Semilla de calabaza 225 mg · L-teanina 75 mg · Raíz de ortiga 50 mg · Pygeum africanum 40 mg · Zinc 5 mg · Licopeno 3 mg · Vitamina D3 12,5 mcg. En cápsula vegetal.</p></details>
@@ -381,6 +398,7 @@
    <div class="cx-pc cx-rv">{%- if i_n4 -%}<img src="{{ i_n4 | image_url: width: 700 }}" alt="Pareja despierta de noche" loading="lazy" width="700" height="525">{%- endif -%}<div><b>Y ella tampoco duerme</b><p>Cada vez que te levantás, no sos el único que se despierta.</p></div></div>
   </div>
   <p class="cx-pq cx-rv">Si te pasan dos o más, no es algo raro: <b>es la próstata.</b> Y se puede acompañar.</p>
+  <div class="cx-cta cx-rv"><button class="cx-btn" type="button" data-go="top">Quiero mi ControlDries</button><small>Garantía de 30 días · Pago seguro con Mercado Pago</small></div>
  </div></section>
 
  <section class="cx-s"><div class="cx-w cx-sp">
@@ -395,6 +413,7 @@
     <li><i>3</i><span><b>Se nota más de noche</b>Acostado, las ganas te despiertan una y otra vez.</span></li>
    </ul>
   </div>
+  <div class="cx-cta cx-rv"><button class="cx-btn" type="button" data-go="top">Elegir mi pack</button><small>Garantía de 30 días · Pago seguro con Mercado Pago</small></div>
  </div></section>
 
  <section class="cx-cap" id="cx-cap"><div class="cx-cs">
@@ -428,6 +447,7 @@
    <div class="cx-a cx-rv d6 wd"><div class="rg"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42"/></svg>{%- if ii7 -%}<div class="pi"><img src="{{ ii7 | image_url: width: 200 }}" alt="Vitamina D3" width="72" height="72" loading="lazy"></div>{%- else -%}<div class="nu"><b data-cn="12">12,5</b><small>mcg</small></div>{%- endif -%}</div><div class="tx"><small>La base</small><b>Vitamina D3</b><p>Músculos, defensas y energía. Muchos hombres de más de 50 la tienen baja.</p><span class="mg">12,5 mcg</span></div></div>
   </div>
   <div class="cx-pil cx-rv"><span><b>7</b> activos</span><span><b>1</b> cápsula vegetal</span><span>Dosis impresa en la etiqueta</span><span>Elaborado en <b>Argentina</b></span></div>
+  <div class="cx-cta cx-rv"><button class="cx-btn" type="button" data-go="top">Quiero mi ControlDries</button><small>Garantía de 30 días · Pago seguro con Mercado Pago</small></div>
  </div></section>
 
  <section class="cx-s cx-dk"><div class="cx-w cx-sp">
@@ -452,6 +472,7 @@
    <div class="cx-ti cx-rv">{%- if i_cama -%}<img src="{{ i_cama | image_url: width: 600 }}" alt="Pareja durmiendo tranquila" loading="lazy" width="600" height="450">{%- endif -%}<div><small>Mes 2</small><b>Volvés a dormir de corrido</b><h4>Y ella también.</h4><p>La rutina ya es costumbre. Dormís más horas seguidas, salís sin pensar dónde queda el baño y la noche vuelve a ser para descansar. Para sostenerlo, seguí con el pote siguiente.</p></div></div>
   </div>
   <p class="cx-tn">Cada cuerpo es distinto y los tiempos pueden variar. Suplementa dietas insuficientes.</p>
+  <div class="cx-cta cx-rv"><button class="cx-btn" type="button" data-go="top">Empezar hoy</button><small>Garantía de 30 días · Pago seguro con Mercado Pago</small></div>
  </div></section>
 
  <section class="cx-s cx-cr"><div class="cx-w cx-c">
@@ -467,6 +488,7 @@
    <div class="rw"><div>Suscripción</div><div class="us"><i class="y">✓</i>Nunca</div><div class="ot"><i class="n">✕</i>A veces</div></div>
    <div class="rw"><div>Para la gota de día</div><div class="us"><i class="y">✓</i>Bóxer PRO</div><div class="ot"><i class="n">✕</i>No</div></div>
   </div>
+  <div class="cx-cta cx-rv"><button class="cx-btn" type="button" data-go="top">Elegir mi pack</button><small>Garantía de 30 días · Pago seguro con Mercado Pago</small></div>
  </div></section>
 
  <section class="cx-s" id="cx-test"><div class="cx-w cx-c">
@@ -497,6 +519,7 @@
    </ul>
    <a class="cx-lk" href="/products/boxer-pro-absorcion">Ver el Bóxer PRO →</a>
   </div>
+  <div class="cx-cta cx-rv"><button class="cx-btn" type="button" data-go="top">Quiero mi ControlDries</button><small>Garantía de 30 días · Pago seguro con Mercado Pago</small></div>
  </div></section>
 
  <section class="cx-s"><div class="cx-w cx-sp rv">
@@ -527,6 +550,7 @@
     <div><b>WhatsApp</b><span>te contesta una persona, no un robot</span></div>
    </div>
   </div>
+  <div class="cx-cta cx-rv"><button class="cx-btn" type="button" data-go="top">Elegir mi pack</button><small>Garantía de 30 días · Pago seguro con Mercado Pago</small></div>
  </div></section>
 
  <section class="cx-s cx-cr"><div class="cx-w cx-c">
