@@ -358,6 +358,26 @@
 .cx-tt{font-size:clamp(28px,3.2vw,38px)!important;line-height:1.1!important;margin:10px 0 16px!important}
 .cx-tt em{font-style:normal;color:var(--g)}
 .cx-ck2{gap:11px!important;margin-bottom:22px!important}.cx-ck2 li{font-size:14.5px!important}
+
+.cx-pk.k3{gap:18px}
+.k3 .cx-k{border:1.5px solid #dfe3e8!important;border-radius:16px!important;padding:0!important;background:#fff!important;overflow:visible;box-shadow:0 4px 14px rgba(20,39,63,.05)}
+.k3 .cx-k.on{border:2px solid var(--n)!important;background:linear-gradient(180deg,#f4f7fb,#fff)!important;box-shadow:0 10px 26px rgba(20,39,63,.14)}
+.k3 .cx-k .row{padding:20px 18px 16px;gap:14px}
+.k3 .cx-k .rd{width:26px;height:26px;border:2.5px solid #c4ccd6}
+.k3 .cx-k.on .rd{border-color:var(--n)}.k3 .cx-k.on .rd:after{inset:4px;background:var(--n)}
+.k3 .cx-k .nm b{font:800 19px Inter!important;color:var(--n);gap:8px}
+.k3 .cx-k .pd{font:800 11.5px Inter;color:var(--g2);background:#e9f5ef;border:1.5px solid #c9e6d7;border-radius:99px;padding:4px 10px;white-space:nowrap}
+.k3 .cx-k .nm small{font-size:14px;color:#4b5563;margin-top:5px}
+.k3 .cx-k .pr b{font:800 21px Inter;color:#111}.k3 .cx-k .pr s{font-size:14px;color:#8a929c}
+.k3 .cx-k .bd{top:-15px;right:18px;font:800 11.5px Inter;letter-spacing:.07em;padding:7px 15px;background:linear-gradient(135deg,#24406a,#14273f);color:#fff;box-shadow:0 4px 12px rgba(20,39,63,.25)}
+.k3 .cx-k .xs{background:#c3c9d1;border-radius:0 0 14px 14px;padding:4px 14px;transition:background .2s}
+.k3 .cx-k.on .xs{background:var(--n)}
+.k3 .cx-k .xs div{display:flex;align-items:center;gap:11px;padding:7px 0;color:#fff;font:700 13.5px Inter}
+.k3 .cx-k .xs div+div{border-top:1px solid rgba(255,255,255,.18)}
+.k3 .cx-k .xs img{flex:none;width:34px;height:34px;border-radius:6px;object-fit:cover}
+.k3 .cx-k .xs i{flex:none;width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.k3 .cx-k .xs .iw{background:#25d366}.k3 .cx-k .xs .ie{background:#fff}.k3 .cx-k .xs i svg{width:21px;height:21px}
+@media(max-width:600px){.k3 .cx-k .row{padding:20px 14px 14px;gap:11px}.k3 .cx-k .nm b{font-size:17px!important}.k3 .cx-k .pr b{font-size:19px}.k3 .cx-k .xs div{font-size:12.5px}}
 </style>
 
 <div class="cx" id="cx" data-v="{{ v.id }}" data-p="{{ v.price }}">
@@ -380,7 +400,7 @@
     <li><span>Una sola cápsula por día. Un pote dura 2 meses, sin suscripción ni débitos automáticos.</span></li>
     <li><span>Resultados visibles en 21 días.</span></li>
    </ul>
-   <div class="cx-pkt">Elegí tu tratamiento</div>
+   <div class="cx-pkt">30 días de garantía + 6 cuotas sin interés</div>
    <div class="cx-pk" id="cx-pk" role="radiogroup" aria-label="Elegí tu tratamiento"></div>
    {%- if boxer and boxer.available -%}
    <div class="cx-ad" id="cx-ad">
@@ -620,15 +640,16 @@
 var R=document.getElementById('cx');if(!R)return;
 var VID=+R.dataset.v,BASE=(+R.dataset.p||4999000)/100;
 function f(n){return '$'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
-var PK=[{q:1,o:0,n:'Llevá 1',c:'60 cápsulas',s:'Para <b>2 meses</b>'},{q:2,o:30,n:'Pack 4 meses',c:'120 cápsulas',s:'Para <b>4 meses</b> · 2 potes',b:'Más elegido',g:1},{q:3,o:40,n:'Pack 6 meses',c:'180 cápsulas',s:'Para <b>6 meses</b> · 3 potes',b:'Mejor opción',g:1},{q:6,o:50,n:'Pack anual',c:'360 cápsulas',s:'Para <b>12 meses</b> · 6 potes',b:'Descuento exclusivo',y:1,g:1}];
-var sel=1,GV=9990,GI='{%- if i_guia -%}{{ i_guia | image_url: width: 180 }}{%- endif -%}';function tot(p){return BASE*p.q*(1-p.o/100)}
-var box=document.getElementById('cx-pk');
+var PK=[{q:1,o:0,n:'Llevá 1',c:'60 cápsulas',m:2,x:[['g','+ Guía «Dormí de corrido»: gratis desde el Pack 4 meses']]},{q:2,o:30,n:'Pack 4 meses',c:'120 cápsulas',m:4,b:'Recomendado',x:[['g','+ Guía «Dormí de corrido» GRATIS'],['w','+ Asesoría por WhatsApp GRATIS']]},{q:3,o:40,n:'Pack 6 meses',c:'180 cápsulas',m:6,b:'Mejor opción',x:[['g','+ Guía «Dormí de corrido» GRATIS'],['w','+ Asesoría por WhatsApp GRATIS'],['e','+ Envío GRATIS a todo el país']]}];
+var sel=1,GI='{%- if i_guia -%}{{ i_guia | image_url: width: 180 }}{%- endif -%}';function tot(p){return BASE*p.q*(1-p.o/100)}
+var IC={g:function(){return GI?'<img src="'+GI+'" alt="" width="34" height="34">':'<i class="ig"></i>'},w:function(){return '<i class="iw"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 3.2a8.7 8.7 0 0 0-7.5 13.1L3.3 20.8l4.6-1.2A8.7 8.7 0 1 0 12 3.2zm4.4 12.1c-.2.5-1.1 1-1.6 1.1-.4.1-.9.1-1.5-.1-.3-.1-.8-.3-1.4-.5a10 10 0 0 1-3.9-3.4c-.3-.4-.8-1.2-.8-2.2s.5-1.5.7-1.8c.2-.2.4-.3.6-.3h.4c.1 0 .3 0 .5.4l.7 1.6c.1.1.1.3 0 .4l-.3.5-.3.3c-.1.1-.2.3-.1.5.2.3.7 1.1 1.4 1.7.9.8 1.7 1.1 2 1.2.2.1.4.1.5-.1l.6-.8c.2-.2.3-.2.5-.1l1.5.7c.2.1.4.2.4.3.1.1.1.6-.2 1.1z"/></svg></i>'},e:function(){return '<i class="ie"><svg viewBox="0 0 24 24" fill="none" stroke="#14273f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6h13v10h-13zM14.5 9.5h4l3.5 3.5v3h-7.5"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="18" cy="17.5" r="1.8"/></svg></i>'}};
+var box=document.getElementById('cx-pk');box.classList.add('k3');
 box.innerHTML=PK.map(function(p,i){
- return '<div class="cx-k" role="radio" tabindex="0" data-i="'+i+'">'+(p.b?'<span class="bd'+(p.y?' y':'')+'">'+p.b+'</span>':'')+'<div class="row"><span class="rd"></span><span class="nm"><b>'+p.n+' <span class="ch">'+p.c+'</span></b><small>'+p.s+' · '+f(tot(p)/(p.q*60))+' por día</small></span><span class="pr"><b>'+f(tot(p))+'</b>'+(p.o?'<s>'+f(BASE*p.q)+'</s>':'')+'</span></div>'+(p.g?'<div class="gf">'+(GI?'<img src="'+GI+'" alt="Guía Dormí de corrido" width="46" height="46">':'<i></i>')+'<span><b><em>GRATIS</em>Guía digital «Dormí de corrido»</b><small>PDF de 10 páginas · Te llega por mail</small></span><s>'+f(GV)+'</s></div>':'')+'</div>'}).join('');
+ return '<div class="cx-k" role="radio" tabindex="0" data-i="'+i+'">'+(p.b?'<span class="bd">'+p.b+'</span>':'')+'<div class="row"><span class="rd"></span><span class="nm"><b>'+p.n+' <span class="pd">'+f(tot(p)/(p.q*60))+' Por Día</span></b><small>'+p.c+' — Para '+p.m+' meses.</small></span><span class="pr"><b>'+f(tot(p))+'</b>'+(p.o?'<s>'+f(BASE*p.q)+'</s>':'')+'</span></div><div class="xs">'+p.x.map(function(x){return '<div>'+IC[x[0]]()+'<span>'+x[1]+'</span></div>'}).join('')+'</div></div>'}).join('');
 var ks=box.querySelectorAll('.cx-k');
 var bc=document.getElementById('cx-bc'),bvs=document.getElementById('cx-bv'),bl=document.getElementById('cx-bl'),bp=document.getElementById('cx-bp');
 function bpr(){if(!bvs||!bvs.options.length)return 0;return (+bvs.options[bvs.selectedIndex].dataset.p||0)/100}
-function upd(){var p=PK[sel],t=tot(p),ex=bc&&bc.checked?bpr():0,sv=BASE*p.q-t+(p.g?GV:0);ks.forEach(function(k,i){k.classList.toggle('on',i==sel);k.setAttribute('aria-checked',i==sel)});
+function upd(){var p=PK[sel],t=tot(p),ex=bc&&bc.checked?bpr():0,sv=BASE*p.q-t;ks.forEach(function(k,i){k.classList.toggle('on',i==sel);k.setAttribute('aria-checked',i==sel)});
  if(bp)bp.textContent='+'+f(bpr());if(bl)bl.classList.toggle('on',!!(bc&&bc.checked));
  document.getElementById('cx-add').textContent='Agregar al carrito · '+f(t+ex);
  var v=document.getElementById('cx-sv');v.style.display=sv>0?'':'none';v.innerHTML='→ Te estás ahorrando <b>'+f(sv)+'</b> en este pedido';
