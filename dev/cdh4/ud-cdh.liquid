@@ -367,7 +367,7 @@
 .k3 .cx-k.on .rd{border-color:var(--n)}.k3 .cx-k.on .rd:after{inset:4px;background:var(--n)}
 .k3 .cx-k .nm b{font:800 19px Inter!important;color:var(--n);gap:8px}
 .k3 .cx-k .pd{font:800 11.5px Inter;color:var(--g2);background:#e9f5ef;border:1.5px solid #c9e6d7;border-radius:99px;padding:4px 10px;white-space:nowrap}
-.k3 .cx-k .nm small{font-size:14px;color:#4b5563;margin-top:5px}
+.k3 .cx-k .nm small u{text-decoration:none;white-space:nowrap}.k3 .cx-k .nm small{font-size:14px;color:#4b5563;margin-top:5px}
 .k3 .cx-k .pr b{font:800 21px Inter;color:#111}.k3 .cx-k .pr s{font-size:14px;color:#8a929c}
 .k3 .cx-k .bd{top:-15px;right:18px;font:800 11.5px Inter;letter-spacing:.07em;padding:7px 15px;background:linear-gradient(135deg,#24406a,#14273f);color:#fff;box-shadow:0 4px 12px rgba(20,39,63,.25)}
 .k3 .cx-k .xs{background:#c3c9d1;border-radius:0 0 14px 14px;padding:4px 14px;transition:background .2s}
@@ -645,7 +645,7 @@ var sel=1,GI='{%- if i_guia -%}{{ i_guia | image_url: width: 180 }}{%- endif -%}
 var IC={g:function(){return GI?'<img src="'+GI+'" alt="" width="34" height="34">':'<i class="ig"></i>'},w:function(){return '<i class="iw"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 3.2a8.7 8.7 0 0 0-7.5 13.1L3.3 20.8l4.6-1.2A8.7 8.7 0 1 0 12 3.2zm4.4 12.1c-.2.5-1.1 1-1.6 1.1-.4.1-.9.1-1.5-.1-.3-.1-.8-.3-1.4-.5a10 10 0 0 1-3.9-3.4c-.3-.4-.8-1.2-.8-2.2s.5-1.5.7-1.8c.2-.2.4-.3.6-.3h.4c.1 0 .3 0 .5.4l.7 1.6c.1.1.1.3 0 .4l-.3.5-.3.3c-.1.1-.2.3-.1.5.2.3.7 1.1 1.4 1.7.9.8 1.7 1.1 2 1.2.2.1.4.1.5-.1l.6-.8c.2-.2.3-.2.5-.1l1.5.7c.2.1.4.2.4.3.1.1.1.6-.2 1.1z"/></svg></i>'},e:function(){return '<i class="ie"><svg viewBox="0 0 24 24" fill="none" stroke="#14273f" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 6h13v10h-13zM14.5 9.5h4l3.5 3.5v3h-7.5"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="18" cy="17.5" r="1.8"/></svg></i>'}};
 var box=document.getElementById('cx-pk');box.classList.add('k3');
 box.innerHTML=PK.map(function(p,i){
- return '<div class="cx-k" role="radio" tabindex="0" data-i="'+i+'">'+(p.b?'<span class="bd">'+p.b+'</span>':'')+'<div class="row"><span class="rd"></span><span class="nm"><b>'+p.n+' <span class="pd">'+f(tot(p)/(p.q*60))+' Por Día</span></b><small>'+p.c+' — Para '+p.m+' meses.</small></span><span class="pr"><b>'+f(tot(p))+'</b>'+(p.o?'<s>'+f(BASE*p.q)+'</s>':'')+'</span></div><div class="xs">'+p.x.map(function(x){return '<div>'+IC[x[0]]()+'<span>'+x[1]+'</span></div>'}).join('')+'</div></div>'}).join('');
+ return '<div class="cx-k" role="radio" tabindex="0" data-i="'+i+'">'+(p.b?'<span class="bd">'+p.b+'</span>':'')+'<div class="row"><span class="rd"></span><span class="nm"><b>'+p.n+' <span class="pd">'+f(tot(p)/(p.q*60))+' Por Día</span></b><small>'+p.c+' — <u>Para '+p.m+' meses.</u></small></span><span class="pr"><b>'+f(tot(p))+'</b>'+(p.o?'<s>'+f(BASE*p.q)+'</s>':'')+'</span></div><div class="xs">'+p.x.map(function(x){return '<div>'+IC[x[0]]()+'<span>'+x[1]+'</span></div>'}).join('')+'</div></div>'}).join('');
 var ks=box.querySelectorAll('.cx-k');
 var bc=document.getElementById('cx-bc'),bvs=document.getElementById('cx-bv'),bl=document.getElementById('cx-bl'),bp=document.getElementById('cx-bp');
 function bpr(){if(!bvs||!bvs.options.length)return 0;return (+bvs.options[bvs.selectedIndex].dataset.p||0)/100}
