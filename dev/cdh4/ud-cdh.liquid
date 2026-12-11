@@ -21,6 +21,7 @@
  {%- if s contains 'cdh_i_zinc' -%}{%- assign ii5 = m.preview_image -%}{%- endif -%}
  {%- if s contains 'cdh_i_licopeno' -%}{%- assign ii6 = m.preview_image -%}{%- endif -%}
  {%- if s contains 'cdh_i_d3' -%}{%- assign ii7 = m.preview_image -%}{%- endif -%}
+ {%- if s contains 'cdh_logo_ultradry' -%}{%- assign i_lg = m.preview_image -%}{%- endif -%}
  {%- if s contains 'cdh_logo_mp' -%}{%- assign i_mp = m.preview_image -%}{%- endif -%}
  {%- if s contains 'cdh_regalo_guia' -%}{%- assign i_guia = m.preview_image -%}{%- endif -%}
  {%- if s contains 'cdh_cap_abierta' -%}{%- assign i_capab = m.preview_image -%}{%- endif -%}
@@ -340,6 +341,19 @@
 .cx-cta small{display:block;margin-top:9px;font:600 12px Inter;color:#8a93a3}
 .cx-dk .cx-cta small{color:#9fb0c4}
 .cx-btn.sm{width:100%!important;max-width:520px}
+
+.cx-ml{margin-top:16px;border-top:1px solid #e6e6e6;border-bottom:1px solid #e6e6e6;padding:14px 0 12px;font-family:Inter,sans-serif}
+.cx-ml .hd{display:flex;align-items:center;gap:12px}
+.cx-ml .lg{flex:none;width:44px;height:44px;border:1px solid #e6e6e6;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}.cx-ml .lg img{width:36px;height:auto}
+.cx-ml .hd>div{flex:1}.cx-ml .hd b{display:block;font-size:14px;font-weight:800;color:#222}.cx-ml .hd>div span{font-size:11.5px;color:#666}.cx-ml .hd strong{color:#222;font-weight:700}
+.cx-ml .fw{font-size:11.5px;font-weight:600;color:#3483fa;background:#e8f0fd;border-radius:6px;padding:8px 12px}
+.cx-ml .ld{margin-top:10px;font-size:12.5px;font-weight:700;color:#00a650}.cx-ml .ld .lk{font-size:12px;font-weight:500;color:#3483fa}
+.cx-ml .mv{display:inline-block;margin-top:7px;background:#ff7733;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.04em;border-radius:4px;padding:4px 8px}
+.cx-ml .sb{margin:5px 0 0;font-size:11.5px;color:#999}
+.cx-ml .tm{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:9px}.cx-ml .tm i{height:5px;border-radius:3px;background:#fde3e3}
+.cx-ml .tm i:nth-child(2){background:#fee8d6}.cx-ml .tm i:nth-child(3){background:#fdf3d4}.cx-ml .tm i:nth-child(4){background:#e5f3dd}.cx-ml .tm i:nth-child(5){background:#39b54a}
+.cx-ml .kp{display:grid;grid-template-columns:repeat(3,1fr);margin-top:9px;text-align:center;font-size:12px;color:#666}
+.cx-ml .kp b{display:block;font-size:15px;font-weight:700;color:#222}.cx-ml .kp svg{display:block;width:18px;height:18px;margin:0 auto 1px;fill:none;stroke:#00a650;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 </style>
 
 <div class="cx" id="cx" data-v="{{ v.id }}" data-p="{{ v.price }}">
@@ -377,6 +391,13 @@
    <div class="cx-gar">
     <div><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="#14273f"/><path d="m8.5 12 2.4 2.4 4.6-4.8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><b>Garantía de 30 días</b>Comprá tranquilo: tu ControlDries tiene 30 días de garantía.</p></div>
     <div><span class="ic mp">{%- if i_mp -%}<img src="{{ i_mp | image_url: width: 120 }}" alt="Mercado Pago" width="40" height="40">{%- endif -%}</span><p><b>Pago seguro con Mercado Pago</b>Tarjetas, cuotas y dinero en cuenta, protegido de punta a punta.</p></div>
+   </div>
+   <div class="cx-ml">
+    <div class="hd"><span class="lg">{%- if i_lg -%}<img src="{{ i_lg | image_url: width: 120 }}" alt="Ultradry" width="40" height="20">{%- endif -%}</span><div><b>ULTRADRY</b><span><strong>+1.800</strong> Seguidores · <strong>+50</strong> Productos</span></div><span class="fw">Siguiendo</span></div>
+    <div class="ld"><span class="g">● MercadoLíder Platinum</span> <span class="lk">en Mercado Libre</span></div>
+    <span class="mv">MÁS VENDIDO</span><p class="sb">¡Uno de los mejores del sitio!</p>
+    <div class="tm"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="kp"><div><b>+1.000</b>Ventas</div><div><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Buena atención</div><div><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Entrega a tiempo</div></div>
    </div>
    <div class="cx-acc">
     <details><summary>¿Qué trae cada cápsula?</summary><p>Semilla de calabaza 225 mg · L-teanina 75 mg · Raíz de ortiga 50 mg · Pygeum africanum 40 mg · Zinc 5 mg · Licopeno 3 mg · Vitamina D3 12,5 mcg. En cápsula vegetal.</p></details>
