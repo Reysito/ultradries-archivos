@@ -476,6 +476,7 @@
 .cx-ga{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 3px 10px rgba(20,39,63,.18);font:500 24px/1 'DM Sans';color:var(--n);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 3px;z-index:2;transition:transform .15s}
 .cx-ga:active{transform:translateY(-50%) scale(.92)}
 .cx-ga.p{left:10px}.cx-ga.n{right:10px}
+.cx-ga,.cx-cnt2{display:none!important}
 .cx-cnt2{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.92);border-radius:99px;padding:6px 12px;font:700 12px 'DM Sans';color:var(--n);z-index:2}
 .cx-cnt2 i{display:block;width:38px;height:2px;background:#d5dbe4;border-radius:2px;overflow:hidden}.cx-cnt2 u{display:block;height:100%;width:12%;background:var(--n);transition:width .3s}
 .cx-dots{display:none!important}
@@ -885,7 +886,7 @@ var sl=document.getElementById('cx-sl'),im=sl.querySelectorAll('img'),th=documen
 dt.innerHTML=Array.prototype.map.call(im,function(){return '<i></i>'}).join('');var ds=dt.querySelectorAll('i');
 var NI=im.length;function z2(n){return (n<10?'0':'')+n}var ct=document.getElementById('cx-ctot');if(ct)ct.textContent=z2(NI);function mk(i){th.forEach(function(x,j){x.classList.toggle('on',j==i)});ds.forEach(function(x,j){x.classList.toggle('on',j==i)});var c=document.querySelector('#cx-cnt2 b');if(c)c.textContent=z2(i+1);var cb=document.getElementById('cx-cbar');if(cb)cb.style.width=((i+1)/NI*100)+'%';var t=th[i];if(t){var st=t.parentNode;st.scrollTo({left:t.offsetLeft-st.offsetLeft-st.clientWidth/2+t.clientWidth/2,behavior:'smooth'})}}
 function go2(d){var i=Math.round(sl.scrollLeft/sl.clientWidth)+d;if(i<0)i=NI-1;if(i>=NI)i=0;sl.scrollTo({left:i*sl.clientWidth,behavior:'smooth'})}
-R.querySelectorAll('.cx-ga').forEach(function(b){b.addEventListener('click',function(){go2(b.classList.contains('n')?1:-1)})});R.querySelectorAll('.cx-ta').forEach(function(b){b.addEventListener('click',function(){var st=document.getElementById('cx-th');st.scrollBy({left:(b.classList.contains('n')?1:-1)*st.clientWidth*.8,behavior:'smooth'})})});
+R.querySelectorAll('.cx-ga').forEach(function(b){b.addEventListener('click',function(){go2(b.classList.contains('n')?1:-1)})});R.querySelectorAll('.cx-ta').forEach(function(b){b.addEventListener('click',function(){go2(b.classList.contains('n')?1:-1)})});
 th.forEach(function(b,i){b.addEventListener('click',function(){sl.scrollTo({left:i*sl.clientWidth,behavior:'smooth'})})});
 sl.addEventListener('scroll',function(){mk(Math.round(sl.scrollLeft/sl.clientWidth))},{passive:true});mk(0);
 var rg=document.getElementById('cx-r');function nx(){var n=+rg.value,a=n*365,h=Math.round(a*20/60);document.getElementById('cx-o1').textContent=a.toLocaleString('es-AR');document.getElementById('cx-o2').textContent=h.toLocaleString('es-AR');document.getElementById('cx-o3').textContent='Son '+Math.round(h/8)+' noches enteras por año, perdidas de a pedacitos.'}
