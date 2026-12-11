@@ -27,7 +27,7 @@
  {%- if s contains 'cdh_pote' -%}{%- assign i_pote = m.preview_image -%}{%- endif -%}
  {%- if s contains 'cdh_s_pareja' -%}{%- assign i_pareja = m.preview_image -%}{%- endif -%}
 {%- endfor -%}
-{%- assign gkeys = 'cdh_g2b,cdh_pote,cdh_g3,cdh_g1,cdh_g5,cdh_g4,cdh_g6,cdh_g7b' | split: ',' -%}
+{%- assign gkeys = 'cdh_n1_,cdh_n2_,cdh_n3_,cdh_n4_,cdh_n5_,cdh_n6_,cdh_n7_' | split: ',' -%}
 {%- capture galhtml -%}{%- for k in gkeys -%}{%- for m in product.media -%}{%- assign s2 = m.preview_image.src | append: '' -%}{%- if s2 contains k -%}<img src="{{ m.preview_image | image_url: width: 1000 }}" alt="{{ m.alt | default: product.title | escape }}" width="1000" height="1000"{% unless forloop.parentloop.first %} loading="lazy"{% endunless %}>{%- break -%}{%- endif -%}{%- endfor -%}{%- endfor -%}{%- endcapture -%}
 {%- capture galth -%}{%- for k in gkeys -%}{%- for m in product.media -%}{%- assign s2 = m.preview_image.src | append: '' -%}{%- if s2 contains k -%}<button type="button" aria-label="Ver foto"><img src="{{ m.preview_image | image_url: width: 160 }}" alt="" loading="lazy" width="160" height="160"></button>{%- break -%}{%- endif -%}{%- endfor -%}{%- endfor -%}{%- endcapture -%}
 {%- assign boxer = all_products['boxer-pro-absorcion'] -%}
@@ -542,7 +542,9 @@
 @keyframes cxBl{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-40px,30px) scale(1.12)}}
 .cx-rv{transition-duration:.7s!important}
 @media(max-width:900px){
- .cx-gal{margin:0!important;max-width:none}
+ .cx-gal{margin:0 -18px!important;max-width:none;width:auto}
+ .cx-sl{border-radius:0!important}
+ .cx-tw{padding:0 12px}
  .cx-hero{padding-top:14px!important}
  .cx-s{padding:42px 0}
  .cx-hero+.cx-s{padding-top:28px}
