@@ -1,0 +1,571 @@
+{%- comment -%} UltraDries · ControlDries Hombre · landing v3 (11-dic-2026). Estructura sacada de ProtafloX, Nativo, URO+, Libella y Forte Max. {%- endcomment -%}
+{%- assign v = product.selected_or_first_available_variant -%}
+{%- assign gal = '' -%}
+{%- for m in product.media -%}
+ {%- assign s = m.preview_image.src | append: '' -%}
+ {%- if s contains 'cdh_g' -%}{%- assign gal = gal | append: m.id | append: ',' -%}{%- endif -%}
+ {%- if s contains 'cdh_g2' -%}{%- assign i_selfie = m.preview_image -%}{%- endif -%}
+ {%- if s contains 'cdh_g4' -%}{%- assign i_prostata = m.preview_image -%}{%- endif -%}
+ {%- if s contains 'cdh_g7' -%}{%- assign i_mate = m.preview_image -%}{%- endif -%}
+ {%- if s contains 'cdh_g8' -%}{%- assign i_mesa = m.preview_image -%}{%- endif -%}
+ {%- if s contains 'cdh_s_noche1' -%}{%- assign i_n1 = m.preview_image -%}{%- endif -%}
+ {%- if s contains 'cdh_s_noche2' -%}{%- assign i_n2 = m.preview_image -%}{%- endif -%}
+ {%- if s contains 'cdh_s_bano' -%}{%- assign i_n3 = m.preview_image -%}{%- endif -%}
+ {%- if s contains 'cdh_s_ella' -%}{%- assign i_n4 = m.preview_image -%}{%- endif -%}
+ {%- if s contains 'cdh_s_cama' -%}{%- assign i_cama = m.preview_image -%}{%- endif -%}
+ {%- if s contains 'cdh_s_duerme' -%}{%- assign i_duerme = m.preview_image -%}{%- endif -%}
+ {%- if s contains 'cdh_pote' -%}{%- assign i_pote = m.preview_image -%}{%- endif -%}
+ {%- if s contains 'cdh_s_pareja' -%}{%- assign i_pareja = m.preview_image -%}{%- endif -%}
+{%- endfor -%}
+{%- assign boxer = all_products['boxer-pro-absorcion'] -%}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+.cx{--n:#14273f;--n2:#0d1b2e;--g:#3f7a63;--g2:#2f604d;--m:#dcf1e8;--c:#f7f3ec;--c2:#efe8dc;--t:#46536a;--l:#e6e0d5;--r:#c2412f;--y:#e8b64c;font-family:Inter,system-ui,sans-serif;color:var(--n);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.cx *{box-sizing:border-box}.cx img{display:block;max-width:100%;height:auto}
+.cx h1,.cx h2,.cx h3{font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:-.015em;margin:0}
+.cx h2 em,.cx h1 em{font-style:italic;font-weight:500;color:var(--g)}
+.cx-w{max-width:1160px;margin:0 auto;padding:0 18px}
+.cx-s{padding:64px 0}.cx-cr{background:var(--c)}.cx-dk{background:var(--n);color:#fff}.cx-dk h2 em{color:#9fd3bd}
+.cx-ey{font:700 11.5px/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--g);margin:0 0 12px}
+.cx-dk .cx-ey{color:#9fd3bd}
+.cx h2{font-size:clamp(28px,4.4vw,44px);line-height:1.08;margin-bottom:12px}
+.cx-ld{font-size:16.5px;line-height:1.6;color:var(--t);margin:0;max-width:620px}
+.cx-dk .cx-ld{color:#c7d2df}
+.cx-c{text-align:center}.cx-c .cx-ld{margin:0 auto}
+.cx-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:999px;background:var(--g);color:#fff;font:800 16.5px Inter,sans-serif;letter-spacing:.01em;padding:19px 22px;cursor:pointer;text-decoration:none;box-shadow:0 10px 24px rgba(63,122,99,.32);transition:transform .12s,background .15s}
+.cx-btn:hover{background:var(--g2)}.cx-btn:active{transform:scale(.985)}.cx-btn[disabled]{opacity:.65}
+.cx-btn.sm{width:auto;display:inline-flex;padding:16px 30px;margin-top:26px}
+.cx-tape{background:var(--n);color:#fff;overflow:hidden;white-space:nowrap;font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.cx-tape div{display:inline-flex;gap:34px;padding:11px 0;animation:cxmq 28s linear infinite}
+.cx-tape span:before{content:"✦";color:var(--y);margin-right:10px}
+@keyframes cxmq{to{transform:translateX(-50%)}}
+.cx-hero{display:grid;grid-template-columns:1.08fr .92fr;gap:46px;padding:26px 18px 60px}
+.cx-hero>*{min-width:0}
+.cx-gal{position:sticky;top:12px;align-self:start}
+.cx-sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:20px;background:var(--c)}
+.cx-sl::-webkit-scrollbar{display:none}
+.cx-sl img{flex:0 0 100%;width:100%;aspect-ratio:1;object-fit:cover;scroll-snap-align:start}
+.cx-dots{display:none;justify-content:center;gap:6px;margin-top:10px}.cx-dots i{width:7px;height:7px;border-radius:9px;background:#cfc8bb;transition:all .2s}.cx-dots i.on{width:20px;background:var(--n)}
+.cx-th{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:10px}
+.cx-th button{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;cursor:pointer;background:var(--c);aspect-ratio:1}
+.cx-th button.on{border-color:var(--n)}.cx-th img{width:100%;height:100%;object-fit:cover}
+.cx-tag{display:inline-flex;align-items:center;gap:8px;background:var(--m);color:var(--g2);font:700 11.5px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border-radius:99px;margin-bottom:14px}
+.cx-h1{font-size:clamp(31px,3.9vw,46px);line-height:1.04;margin-bottom:14px}
+.cx-sub{font-size:16.5px;line-height:1.55;color:var(--t);margin:0 0 18px}
+.cx-ck{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:9px}
+.cx-ck li{display:flex;gap:10px;font-size:15px;line-height:1.45;color:var(--t)}
+.cx-ck li b{color:var(--n)}
+.cx-ck li:before{content:"";flex:none;width:20px;height:20px;border-radius:50%;margin-top:1px;background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.cx-pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.cx-pills span{border:1px solid var(--l);background:#fff;border-radius:99px;padding:7px 12px;font-size:12.5px;font-weight:600;color:var(--n)}
+.cx-pkt{display:flex;align-items:center;gap:12px;font:700 13px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--n);margin:0 0 14px}
+.cx-pkt:before,.cx-pkt:after{content:"";flex:1;height:1px;background:var(--l)}
+.cx-pk{display:grid;gap:14px;margin-bottom:14px}
+.cx-k{position:relative;border:2px solid var(--l);border-radius:16px;padding:16px 16px 14px 14px;cursor:pointer;background:#fff;transition:border-color .15s,box-shadow .15s,background .15s}
+.cx-k.on{border-color:var(--g);background:#fbfdfb;box-shadow:0 8px 22px rgba(20,39,63,.09)}
+.cx-k .row{display:flex;align-items:center;gap:12px}
+.cx-k .rd{width:22px;height:22px;border-radius:50%;border:2px solid #b9bfc8;flex:none;position:relative}
+.cx-k.on .rd{border-color:var(--g)}.cx-k.on .rd:after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--g)}
+.cx-k .po{display:flex;align-items:flex-end;flex:none;width:52px;height:40px;justify-content:center}
+.cx-k .po i{display:block;width:16px;height:28px;margin:0 -3px;border-radius:5px 5px 4px 4px;background:#fff;border:1.5px solid var(--n);box-shadow:inset 0 -9px 0 var(--m),inset 0 6px 0 #fff,inset 0 7.5px 0 var(--n)}
+.cx-k .po i:nth-child(2){height:31px}
+.cx-k .nm{flex:1;min-width:0}.cx-k .nm b{display:block;font:800 16.5px Inter}
+.cx-k .nm small{display:block;font-size:12.5px;color:var(--t);margin-top:2px}
+.cx-k .pr{text-align:right}.cx-k .pr b{display:block;font:800 19px Inter;letter-spacing:-.01em}
+.cx-k .pr s{font-size:13px;color:#9aa1ab}
+.cx-k .dy{margin:10px 0 0 34px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cx-k .dy span{font-size:12.5px;font-weight:700;color:var(--g2);background:var(--m);border-radius:8px;padding:5px 9px}
+.cx-k .dy em{font-style:normal;font-size:12.5px;color:var(--t)}
+.cx-k .bd{position:absolute;top:-12px;right:14px;font:800 11px Inter;letter-spacing:.06em;text-transform:uppercase;padding:6px 11px;border-radius:99px;color:#fff;background:var(--n)}
+.cx-k .bd.y{background:var(--y);color:var(--n2)}
+.cx-sv{text-align:center;font-size:14px;font-weight:700;color:var(--g2);margin:10px 0 0;min-height:19px}
+.cx-pay{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:12px}
+.cx-pay span{font:700 11px Inter;color:var(--n);border:1px solid var(--l);border-radius:6px;padding:5px 8px;background:#fff}
+.cx-tr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.cx-tr div{background:var(--c);border-radius:14px;padding:13px 8px;text-align:center;font-size:12px;line-height:1.35;color:var(--t)}
+.cx-tr b{display:block;color:var(--n);font-size:13px;margin:6px 0 2px}
+.cx-tr svg{width:24px;height:24px;stroke:var(--g);fill:none;stroke-width:1.8;margin:0 auto;display:block}
+.cx-acc{margin-top:18px;border-top:1px solid var(--l)}
+.cx-acc details{border-bottom:1px solid var(--l)}
+.cx-acc summary{list-style:none;cursor:pointer;padding:16px 28px 16px 0;font-weight:700;font-size:15px;position:relative}
+.cx-acc summary::-webkit-details-marker{display:none}
+.cx-acc summary:after{content:"+";position:absolute;right:2px;top:12px;font-size:22px;color:var(--g);font-weight:500}
+.cx-acc details[open] summary:after{content:"–"}
+.cx-acc p{margin:0 0 16px;font-size:14.5px;line-height:1.6;color:var(--t)}
+.cx-leg{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#8a919c;margin:14px 0 0;text-align:center}
+.cx-pb{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px;text-align:left}
+.cx-pc{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 20px rgba(20,39,63,.07)}
+.cx-pc img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.cx-pc div{padding:16px 16px 18px}.cx-pc b{display:block;font:700 18px/1.2 Fraunces,serif;margin-bottom:6px}
+.cx-pc p{margin:0;font-size:14px;line-height:1.5;color:var(--t)}
+.cx-pq{margin:30px auto 0;max-width:640px;font:500 italic 21px/1.4 Fraunces,serif;color:var(--n)}
+.cx-pq b{font-style:normal;color:var(--g)}
+.cx-sp{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+.cx-sp>*{min-width:0}.cx-sp.rv>div:first-child{order:2}
+.cx-sp img.ph{width:100%;border-radius:22px;aspect-ratio:1;object-fit:cover;box-shadow:0 14px 34px rgba(20,39,63,.12)}
+.cx-bl{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:14px}
+.cx-bl li{display:flex;gap:14px;font-size:15.5px;line-height:1.5;color:var(--t)}
+.cx-bl li b{color:var(--n);display:block;font-size:16px}
+.cx-bl li i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--m);color:var(--g2);display:flex;align-items:center;justify-content:center;font:800 14px Inter;font-style:normal}
+.cx-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px;text-align:left}
+.cx-p{background:#fff;border-radius:20px;padding:26px 22px;border:1px solid var(--l)}
+.cx-p .ic{width:52px;height:52px;border-radius:14px;background:var(--n);display:flex;align-items:center;justify-content:center}
+.cx-p svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cx-p h3{font-size:23px;margin:16px 0 6px}.cx-p p{margin:0;color:var(--t);line-height:1.55;font-size:14.5px}
+.cx-p ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:7px}
+.cx-p li{display:flex;justify-content:space-between;font-size:14px;border-top:1px dashed var(--l);padding-top:7px}
+.cx-p li b{font-weight:800}
+.cx-sl2{margin:26px 0 8px}.cx-sl2 input{width:100%;accent-color:#9fd3bd;height:30px}
+.cx-sl2 .lb{display:flex;justify-content:space-between;font-size:13px;color:#9fb0c4}
+.cx-out{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.cx-out div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px}
+.cx-out b{display:block;font:700 38px Fraunces,serif;color:#fff}.cx-out span{font-size:14px;color:#c7d2df}
+.cx-nq{font:500 italic 20px/1.4 Fraunces,serif;color:#fff;margin:20px 0 0}
+.cx-day{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px;text-align:left}
+.cx-dc{background:#fff;border-radius:20px;overflow:hidden;border:1px solid var(--l)}
+.cx-dc img{width:100%;aspect-ratio:1;object-fit:cover}
+.cx-dc div{padding:18px}.cx-dc small{font:800 11px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--g)}
+.cx-dc b{display:block;font:700 20px/1.25 Fraunces,serif;margin:6px 0}.cx-dc p{margin:0;font-size:14.5px;line-height:1.5;color:var(--t)}
+.cx-cmp{max-width:760px;margin:30px auto 0;text-align:left}
+.cx-cmp .rw{display:grid;grid-template-columns:1.5fr 1fr 1fr;align-items:center;border-bottom:1px solid var(--l)}
+.cx-cmp .rw>div{padding:15px 12px;font-size:15px}
+.cx-cmp .rw>div:nth-child(2){background:var(--n);color:#fff;text-align:center;font-weight:700;align-self:stretch;display:flex;align-items:center;justify-content:center}
+.cx-cmp .rw>div:nth-child(3){text-align:center;color:var(--t)}
+.cx-cmp .hd>div{font:800 12.5px Inter;letter-spacing:.06em;text-transform:uppercase}
+.cx-cmp .hd>div:nth-child(2){border-radius:16px 16px 0 0;padding-top:20px;color:#9fd3bd}
+.cx-cmp .rw:last-child>div:nth-child(2){border-radius:0 0 16px 16px;padding-bottom:20px}
+.cx-cmp .ok{display:inline-flex;flex:none;width:22px;height:22px;border-radius:50%;background:var(--g);align-items:center;justify-content:center;font-size:12px;margin-right:7px}
+.cx-cmp .no{color:var(--r);font-weight:800}
+.cx-q{max-width:720px;margin:30px auto 0;background:#fff;border-radius:22px;border:1px solid var(--l);padding:28px;box-shadow:0 14px 34px rgba(20,39,63,.08);text-align:left}
+.cx-bar{height:6px;background:var(--c2);border-radius:9px;overflow:hidden;margin-bottom:20px}.cx-bar i{display:block;height:100%;background:var(--g);width:0;transition:width .3s}
+.cx-qn{font:800 11.5px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--g)}
+.cx-qt{font:700 22px/1.28 Fraunces,serif;margin:8px 0 18px}
+.cx-op{display:grid;gap:8px}
+.cx-op button{text-align:left;border:1.5px solid var(--l);background:#fff;border-radius:12px;padding:14px 16px;font:500 15px Inter;color:var(--n);cursor:pointer;transition:all .12s}
+.cx-op button:hover{border-color:var(--g);background:#f6fbf8}
+.cx-res{display:none;text-align:center}.cx-res .sc{font:700 60px Fraunces,serif;margin:4px 0}
+.cx-res .lv{display:inline-block;padding:7px 15px;border-radius:99px;font-weight:800;font-size:13.5px;margin-bottom:14px}
+.cx-res p{color:var(--t);line-height:1.6;max-width:540px;margin:0 auto 6px}
+.cx-res .bk{background:none;border:0;color:var(--t);text-decoration:underline;cursor:pointer;font-size:14px;margin-top:14px}
+.cx-src{font-size:12px;color:#8a919c;margin-top:14px}
+.cx-duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative}
+.cx-duo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px}
+.cx-duo .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:#fff;color:var(--g);display:flex;align-items:center;justify-content:center;font:800 28px Inter;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.cx-lk{display:inline-flex;align-items:center;gap:8px;margin-top:22px;color:var(--n);font-weight:800;text-decoration:none;border-bottom:2px solid var(--g);padding-bottom:3px}
+.cx-fq{max-width:760px;margin:28px auto 0;text-align:left}
+.cx-fq details{background:#fff;border:1px solid var(--l);border-radius:14px;margin-bottom:10px;padding:0 20px}
+.cx-fq summary{list-style:none;cursor:pointer;padding:18px 30px 18px 0;font-weight:700;font-size:16px;position:relative}
+.cx-fq summary::-webkit-details-marker{display:none}
+.cx-fq summary:after{content:"+";position:absolute;right:0;top:13px;font-size:24px;font-weight:500;color:var(--g)}
+.cx-fq details[open] summary:after{content:"–"}
+.cx-fq p{margin:0 0 18px;color:var(--t);line-height:1.65;font-size:15px}
+.cx-fq a{color:var(--g2)}
+.cx-fin{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
+.cx-fin>*{min-width:0}
+.cx-fin img{border-radius:22px;width:100%;aspect-ratio:1;object-fit:cover}
+.cx-anm{background:var(--c2);text-align:center;padding:22px 18px;font-size:11.5px;letter-spacing:.05em;color:#6a7280;line-height:1.7}
+.cx-anm b{color:var(--n)}
+.cx-stk{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--l);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:none;gap:12px;align-items:center;box-shadow:0 -8px 24px rgba(0,0,0,.07);transform:translateY(115%);transition:transform .25s}
+.cx-stk.on{transform:none}.cx-stk div{flex:1;font-size:12.5px;line-height:1.3;color:var(--t)}.cx-stk b{display:block;font:800 15px Inter;color:var(--n)}
+.cx-stk .cx-btn{width:auto;padding:14px 20px;font-size:15px}
+
+/* v3 */
+.cx-rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.cx-rv.in{opacity:1;transform:none}
+.cx-rv.d1{transition-delay:.08s}.cx-rv.d2{transition-delay:.16s}.cx-rv.d3{transition-delay:.24s}.cx-rv.d4{transition-delay:.32s}.cx-rv.d5{transition-delay:.4s}.cx-rv.d6{transition-delay:.48s}
+@media(prefers-reduced-motion:reduce){.cx-rv{opacity:1;transform:none;transition:none}}
+.cx-st{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 20px}
+.cx-st div{border:1px solid var(--l);border-radius:12px;padding:10px 4px;text-align:center;background:#fff}
+.cx-st b{display:block;font:800 19px Inter;color:var(--n);letter-spacing:-.01em}.cx-st span{font-size:11px;line-height:1.25;color:var(--t);display:block;margin-top:2px}
+.cx-k{padding:0;overflow:visible}
+.cx-k .row{padding:15px 14px 13px}
+.cx-k .nm b{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cx-k .ch{font:700 11px Inter;background:var(--n);color:#fff;border-radius:99px;padding:3px 9px;letter-spacing:.01em}
+.cx-k .nm small b{display:inline;font:800 12.5px Inter;color:var(--g2)}
+.cx-k .gf{display:flex;align-items:center;gap:10px;background:var(--n);color:#fff;border-radius:0 0 13px 13px;padding:9px 14px;font-size:12.5px;font-weight:700;margin:0 -2px -2px}
+.cx-k .gf i{flex:none;width:30px;height:30px;border-radius:7px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314273f' stroke-width='1.8'%3E%3Cpath d='M6 3h9l4 4v14H6z'/%3E%3Cpath d='M15 3v4h4M9 12h7M9 16h5'/%3E%3C/svg%3E") center/18px no-repeat}
+.cx-k .gf span{flex:1}.cx-k .gf em{font-style:normal;background:var(--y);color:var(--n2);border-radius:5px;padding:2px 6px;font-size:10.5px;margin-right:6px}
+.cx-k .gf s{color:#9fb0c4;font-weight:600}
+.cx-k .bd{animation:cxpl 2.4s ease-in-out infinite}
+@keyframes cxpl{50%{transform:scale(1.06)}}
+.cx-ad{border:2px dashed #c9b98f;border-radius:16px;padding:16px;margin:4px 0 16px;background:#fffdf7;position:relative}
+.cx-ad .tg{position:absolute;top:-13px;left:14px;background:var(--n);color:#fff;font:800 11px Inter;letter-spacing:.08em;text-transform:uppercase;border-radius:99px;padding:6px 11px}
+.cx-ad .in{display:flex;gap:12px;align-items:center;margin-top:4px}
+.cx-ad img{width:74px;height:74px;border-radius:12px;object-fit:cover;flex:none;background:var(--c)}
+.cx-ad b{display:block;font-size:14.5px}.cx-ad p{margin:3px 0 0;font-size:12.5px;line-height:1.45;color:var(--t)}
+.cx-ad .ft{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.cx-ad select{flex:1;min-width:120px;border:1.5px solid var(--l);border-radius:10px;padding:10px;font:600 14px Inter;color:var(--n);background:#fff}
+.cx-ad label{display:flex;align-items:center;gap:8px;font:800 14px Inter;cursor:pointer;background:#fff;border:1.5px solid var(--l);border-radius:10px;padding:9px 12px}
+.cx-ad label.on{border-color:var(--g);background:#f3faf6}
+.cx-ad input[type=checkbox]{width:18px;height:18px;accent-color:var(--g)}
+.cx-ad .pp{font:800 15px Inter;margin-left:auto}
+.cx-svb{display:flex;align-items:center;gap:8px;justify-content:center;border:1.5px solid #b7dcc9;background:#f3faf6;color:var(--g2);border-radius:12px;padding:11px;font:700 14px Inter;margin:12px 0 0}
+.cx-btn.sh{position:relative;overflow:hidden}
+.cx-btn.sh:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:cxsh 3.2s ease-in-out infinite}
+@keyframes cxsh{0%,55%{left:-60%}100%{left:130%}}
+.cx-act{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:34px;text-align:left}
+.cx-a{display:flex;gap:16px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:18px}
+.cx-a .rg{position:relative;flex:none;width:92px;height:92px}
+.cx-a svg{width:92px;height:92px;transform:rotate(-90deg)}
+.cx-a circle{fill:none;stroke-width:7}.cx-a .bg{stroke:rgba(255,255,255,.12)}
+.cx-a .fg{stroke:var(--y);stroke-linecap:round;stroke-dasharray:264;stroke-dashoffset:264;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1)}
+.cx-a.in .fg{stroke-dashoffset:0}
+.cx-a .nu{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+.cx-a .nu b{font:700 24px/1 Fraunces,serif}.cx-a .nu small{font-size:11px;color:#c7d2df;margin-top:2px}
+.cx-a .tx small{font:800 10.5px Inter;letter-spacing:.16em;text-transform:uppercase;color:#e8b64c}
+.cx-a .tx b{display:block;font:700 19px/1.2 Fraunces,serif;color:#fff;margin:4px 0}
+.cx-a .tx p{margin:0;font-size:13.5px;line-height:1.5;color:#c7d2df}
+.cx-a.wd{grid-column:1/-1;justify-content:center;background:rgba(232,182,76,.1);border-color:rgba(232,182,76,.35)}
+.cx-pil{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cx-pil span{border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:8px 14px;font-size:13px;color:#fff}.cx-pil b{color:#e8b64c}
+.cx-tl{position:relative;max-width:820px;margin:36px auto 0;text-align:left;padding-left:44px}
+.cx-tl:before{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:3px;background:var(--c2);border-radius:3px}
+.cx-tl .ln{position:absolute;left:15px;top:8px;width:3px;height:0;background:var(--g);border-radius:3px;transition:height 1.8s ease}
+.cx-tl.in .ln{height:calc(100% - 16px)}
+.cx-ti{position:relative;background:#fff;border:1px solid var(--l);border-radius:20px;overflow:hidden;margin-bottom:18px;display:grid;grid-template-columns:240px 1fr;box-shadow:0 8px 24px rgba(20,39,63,.06)}
+.cx-ti:before{content:"";position:absolute;left:-41px;top:26px;width:28px;height:28px;border-radius:50%;background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat;box-shadow:0 0 0 6px #fff}
+.cx-ti img{width:100%;height:100%;object-fit:cover;min-height:190px}
+.cx-ti>div{padding:22px}
+.cx-ti small{display:inline-flex;gap:6px;font:800 11px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--g)}
+.cx-ti b{display:block;font:700 22px/1.2 Fraunces,serif;margin:8px 0 4px}.cx-ti h4{margin:0 0 8px;font:700 15px Inter;color:var(--n)}
+.cx-ti p{margin:0;color:var(--t);font-size:14.5px;line-height:1.6}
+.cx-tn{font-size:12px;color:#8a919c;margin-top:6px}
+.cx-cm2{max-width:760px;margin:32px auto 0;background:#fff;border-radius:22px;box-shadow:0 14px 40px rgba(20,39,63,.08);overflow:hidden;border:1px solid var(--l)}
+.cx-cm2 .hd,.cx-cm2 .rw{display:grid;grid-template-columns:1.4fr 1fr 1fr;align-items:center}
+.cx-cm2 .hd{background:var(--c)}
+.cx-cm2 .hd>div{padding:16px 10px;text-align:center;font:800 13px Inter;letter-spacing:.04em}
+.cx-cm2 .hd .us{background:var(--n);color:#fff;padding:12px 10px}
+.cx-cm2 .hd .us img{width:54px;height:54px;object-fit:contain;margin:0 auto 6px;border-radius:8px;background:#fff}
+.cx-cm2 .rw{border-top:1px solid var(--l)}
+.cx-cm2 .rw>div{padding:14px 12px;font-size:14.5px;text-align:center}
+.cx-cm2 .rw>div:first-child{text-align:left;font-weight:600}
+.cx-cm2 .rw .us{background:#f3faf6;font-weight:800;color:var(--g2);align-self:stretch;display:flex;align-items:center;justify-content:center;gap:7px}
+.cx-cm2 .rw .ot{color:#8a919c;display:flex;align-items:center;justify-content:center;gap:7px}
+.cx-cm2 i{flex:none;width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:800 11px Inter;font-style:normal;color:#fff}
+.cx-cm2 .y{background:var(--g)}.cx-cm2 .n{background:#d9534a}
+.cx-vd{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
+.cx-vd>*{min-width:0}
+.cx-vw{position:relative;max-width:360px;margin:0 auto;border-radius:26px;overflow:hidden;box-shadow:0 20px 50px rgba(20,39,63,.25);background:#000;aspect-ratio:9/16}
+.cx-vw video{width:100%;height:100%;object-fit:cover;display:block}
+.cx-vw button{position:absolute;right:12px;bottom:12px;border:0;border-radius:99px;background:rgba(255,255,255,.92);color:var(--n);font:800 13px Inter;padding:10px 14px;cursor:pointer;display:flex;gap:6px;align-items:center}
+.cx-vg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.cx-vg div{background:var(--c);border-radius:16px;padding:16px}
+.cx-vg b{display:block;font:700 26px Fraunces,serif;color:var(--n)}.cx-vg span{font-size:13.5px;color:var(--t);line-height:1.4}
+.cx-fg{max-width:760px;margin:30px auto 0;text-align:left}
+.cx-fg h3{font:800 12px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--g);margin:26px 0 12px;display:flex;align-items:center;gap:10px}
+.cx-fg h3:after{content:"";flex:1;height:1px;background:var(--l)}
+.cx-fg details{background:#fff;border:1px solid var(--l);border-radius:14px;margin-bottom:10px;padding:0 20px;transition:box-shadow .2s}
+.cx-fg details[open]{box-shadow:0 8px 22px rgba(20,39,63,.07)}
+.cx-fg summary{list-style:none;cursor:pointer;padding:17px 30px 17px 0;font-weight:700;font-size:15.5px;position:relative}
+.cx-fg summary::-webkit-details-marker{display:none}
+.cx-fg summary:after{content:"+";position:absolute;right:0;top:12px;font-size:24px;font-weight:500;color:var(--g);transition:transform .2s}
+.cx-fg details[open] summary:after{transform:rotate(45deg)}
+.cx-fg p{margin:0 0 18px;color:var(--t);line-height:1.65;font-size:15px}.cx-fg a{color:var(--g2)}
+.cx-pc,.cx-p,.cx-dc{transition:transform .25s,box-shadow .25s}
+.cx-pc:hover,.cx-dc:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,39,63,.12)}
+.cx-pc img,.cx-ti img,.cx-sp img.ph{transition:transform 1.2s ease}
+.cx-pc:hover img{transform:scale(1.04)}
+@media(max-width:900px){
+ .cx-act{grid-template-columns:1fr}.cx-a{padding:14px}.cx-a .rg,.cx-a svg{width:78px;height:78px}
+ .cx-tl{padding-left:34px}.cx-tl:before,.cx-tl .ln{left:10px}.cx-ti{grid-template-columns:1fr}.cx-ti:before{left:-36px}.cx-ti img{aspect-ratio:16/10;min-height:0}
+ .cx-vd{grid-template-columns:1fr;gap:28px}
+ .cx-cm2 .rw>div{padding:12px 6px;font-size:13px}.cx-cm2 .hd>div{font-size:11.5px}
+ .cx-st b{font-size:16px}
+
+ .cx-hero,.cx-sp,.cx-fin{grid-template-columns:1fr;gap:24px}
+ .cx-hero{padding-top:0}.cx-gal{position:static;margin:0 -18px}
+ .cx-sl{border-radius:0}.cx-th{display:none}.cx-dots{display:flex}
+ .cx-sp.rv>div:first-child{order:0}
+ .cx-pb{grid-template-columns:1fr 1fr;gap:12px}.cx-pc div{padding:12px 12px 14px}.cx-pc b{font-size:16px}.cx-pc p{font-size:13px}
+ .cx-3{grid-template-columns:1fr}
+ .cx-day{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:30px -18px 0;padding:0 18px 6px;gap:12px;scrollbar-width:none}
+ .cx-day .cx-dc{flex:0 0 80%;scroll-snap-align:center}
+ .cx-s{padding:50px 0}.cx-q{padding:22px 16px}
+ .cx-cmp .rw>div{padding:12px 8px;font-size:13.5px}
+ .cx-stk{display:flex}
+}
+</style>
+
+<div class="cx" id="cx" data-v="{{ v.id }}" data-p="{{ v.price }}">
+ <div class="cx-tape" aria-hidden="true"><div>{%- for i in (1..2) -%}<span>Elaborado en Argentina</span><span>6 cuotas sin interés</span><span>Envío a todo el país</span><span>1 cápsula por día</span><span>Sin suscripción</span><span>Atención por WhatsApp</span>{%- endfor -%}</div></div>
+
+ <div class="cx-w cx-hero">
+  <div class="cx-gal">
+   <div class="cx-sl" id="cx-sl">{%- for m in product.media -%}{%- assign mid = m.id | append: ',' -%}{%- if gal contains mid -%}<img src="{{ m.preview_image | image_url: width: 1100 }}" alt="{{ m.alt | default: product.title | escape }}" width="1100" height="1100"{% unless forloop.first %} loading="lazy"{% endunless %}>{%- endif -%}{%- endfor -%}</div>
+   <div class="cx-dots" id="cx-dots"></div>
+   <div class="cx-th" id="cx-th">{%- for m in product.media -%}{%- assign mid = m.id | append: ',' -%}{%- if gal contains mid -%}<button type="button" aria-label="Ver foto"><img src="{{ m.preview_image | image_url: width: 160 }}" alt="" loading="lazy" width="160" height="160"></button>{%- endif -%}{%- endfor -%}</div>
+  </div>
+  <div>
+   <div class="cx-tag">UltraDries · Línea hombre</div>
+   <h1 class="cx-h1">Que la próstata <em>no te maneje la noche.</em></h1>
+   <p class="cx-sub">ControlDries Hombre es 1 cápsula por día para acompañar la próstata, la vejiga y el descanso. Para el que se levanta de noche al baño y ya no duerme de corrido.</p>
+   <ul class="cx-ck">
+    <li><span><b>Menos levantadas al baño de noche:</b> acompaña a la vejiga para que vuelvas a dormir de corrido.</span></li>
+    <li><span><b>El chorro sale más parejo:</b> semilla de calabaza, pygeum y ortiga, los activos clásicos de la próstata.</span></li>
+    <li><span><b>Descanso de verdad:</b> L-teanina, el aminoácido del té verde asociado al sueño. Casi ninguna fórmula de próstata la trae.</span></li>
+    <li><span><b>1 sola cápsula por día:</b> un pote te dura 2 meses. Sin suscripción.</span></li>
+    <li><span><b>Resultados visibles en 21 días:</b> la mayoría nota el cambio en sus noches en las primeras 3 semanas.</span></li>
+   </ul>
+   <div class="cx-st"><div><b data-cn="1">1</b><span>cápsula por día</span></div><div><b data-cn="7">7</b><span>activos con su dosis</span></div><div><b data-cn="21">21</b><span>días para notarlo</span></div><div><b>0</b><span>suscripción ni débitos</span></div></div>
+   <div class="cx-pkt">Elegí tu tratamiento</div>
+   <div class="cx-pk" id="cx-pk" role="radiogroup" aria-label="Elegí tu tratamiento"></div>
+   {%- if boxer and boxer.available -%}
+   <div class="cx-ad" id="cx-ad">
+    <span class="tg">☾ + ☀ Por dentro y por fuera</span>
+    <div class="in">{%- if boxer.featured_image -%}<img src="{{ boxer.featured_image | image_url: width: 200 }}" alt="Bóxer PRO UltraDries" width="74" height="74" loading="lazy">{%- endif -%}<div><b>¿Querés ir a fondo? Sumale el Bóxer PRO</b><p>La cápsula acompaña la noche. El Bóxer PRO absorbe la gota de día: se ve como un bóxer común y nadie se entera.</p></div></div>
+    <div class="ft"><select id="cx-bv" aria-label="Talle del Bóxer PRO">{%- for bv in boxer.variants -%}{%- if bv.available -%}<option value="{{ bv.id }}" data-p="{{ bv.price }}">{{ bv.title }}</option>{%- endif -%}{%- endfor -%}</select><label id="cx-bl"><input type="checkbox" id="cx-bc"> Sumar</label><span class="pp" id="cx-bp"></span></div>
+   </div>
+   {%- endif -%}
+   <button class="cx-btn sh" id="cx-add" type="button">Agregar al carrito</button>
+   <p class="cx-svb" id="cx-sv"></p>
+   <div class="cx-pay"><span>Mercado Pago</span><span>Visa</span><span>Mastercard</span><span>Amex</span><span>6 cuotas sin interés</span></div>
+   <div class="cx-tr">
+    <div><svg viewBox="0 0 24 24"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-6h6v6"/></svg><b>Hecho acá</b>Elaborado en Argentina</div>
+    <div><svg viewBox="0 0 24 24"><path d="M1 6h14v10H1z"/><path d="M15 9h4l4 4v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><b>Envío</b>A todo el país, con seguimiento</div>
+    <div><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-4-7.5L21 3v5h-5"/></svg><b>Sin suscripción</b>Sin débitos automáticos</div>
+   </div>
+   <div class="cx-acc">
+    <details><summary>¿Qué trae cada cápsula?</summary><p>Semilla de calabaza 225 mg · L-teanina 75 mg · Raíz de ortiga 50 mg · Pygeum africanum 40 mg · Zinc 5 mg · Licopeno 3 mg · Vitamina D3 12,5 mcg. En cápsula vegetal.</p></details>
+    <details><summary>¿Cómo se toma?</summary><p>1 cápsula por día con el desayuno o la comida principal, con un vaso de agua. Todos los días a la misma hora.</p></details>
+    <details><summary>Envíos</summary><p>Sale en 48 a 72 horas hábiles y llega en 5 a 10 días hábiles según tu zona, con número de seguimiento.</p></details>
+   </div>
+   <p class="cx-leg">Suplementa dietas insuficientes. Consulte a su médico y/o farmacéutico.</p>
+  </div>
+ </div>
+
+ <section class="cx-s cx-cr"><div class="cx-w cx-c">
+  <p class="cx-ey cx-rv">Para ser honestos</p>
+  <h2>¿Cuántas de estas <em>te pasan?</em></h2>
+  <p class="cx-ld">Le pasa a uno de cada dos hombres después de los 50. Casi nadie lo habla.</p>
+  <div class="cx-pb">
+   <div class="cx-pc cx-rv">{%- if i_n1 -%}<img src="{{ i_n1 | image_url: width: 700 }}" alt="Hombre despierto de noche sentado en la cama" loading="lazy" width="700" height="525">{%- endif -%}<div><b>Te levantás 2, 3 o 4 veces por noche</b><p>Y al otro día andás cansado sin saber bien por qué.</p></div></div>
+   <div class="cx-pc cx-rv">{%- if i_n2 -%}<img src="{{ i_n2 | image_url: width: 700 }}" alt="Hombre yendo al baño de noche" loading="lazy" width="700" height="525">{%- endif -%}<div><b>Vas, y sale poco</b><p>Sentís que no vaciaste del todo y a la hora volvés.</p></div></div>
+   <div class="cx-pc cx-rv">{%- if i_n3 -%}<img src="{{ i_n3 | image_url: width: 700 }}" alt="Hombre en un baño público" loading="lazy" width="700" height="525">{%- endif -%}<div><b>Afuera, primero buscás un baño</b><p>En la ruta, en la cancha, en un cumpleaños. Siempre calculando.</p></div></div>
+   <div class="cx-pc cx-rv">{%- if i_n4 -%}<img src="{{ i_n4 | image_url: width: 700 }}" alt="Pareja despierta de noche" loading="lazy" width="700" height="525">{%- endif -%}<div><b>Y ella tampoco duerme</b><p>Cada vez que te levantás, no sos el único que se despierta.</p></div></div>
+  </div>
+  <p class="cx-pq cx-rv">Si te pasan dos o más, no es algo raro: <b>es la próstata.</b> Y se puede acompañar.</p>
+ </div></section>
+
+ <section class="cx-s"><div class="cx-w cx-sp">
+  <div>{%- if i_prostata -%}<img class="ph" src="{{ i_prostata | image_url: width: 1000 }}" alt="Qué le pasa a la próstata con los años" loading="lazy" width="1000" height="1000">{%- endif -%}</div>
+  <div>
+   <p class="cx-ey cx-rv">Lo que pasa adentro</p>
+   <h2>Con los años, la próstata <em>crece y aprieta.</em></h2>
+   <p class="cx-ld">La próstata rodea el conducto por donde sale la orina. Con la edad aumenta de tamaño y lo va apretando. Por eso las ganas aparecen de golpe, el chorro sale flojo y la noche se corta.</p>
+   <ul class="cx-bl">
+    <li><i>1</i><span><b>Aprieta el conducto</b>El chorro sale más débil y cuesta arrancar.</span></li>
+    <li><i>2</i><span><b>La vejiga no se vacía del todo</b>Por eso volvés al baño a la hora.</span></li>
+    <li><i>3</i><span><b>Se nota más de noche</b>Acostado, las ganas te despiertan una y otra vez.</span></li>
+   </ul>
+  </div>
+ </div></section>
+
+ <section class="cx-s cx-dk"><div class="cx-w cx-c">
+  <p class="cx-ey cx-rv">Fórmula a la vista</p>
+  <h2 class="cx-rv">El cuerpo necesita <em>3 cosas para dormir de corrido.</em></h2>
+  <p class="cx-ld cx-rv">Sostén para la próstata, una señal tranquila en la vejiga y descanso de verdad. ControlDries trae las tres en una sola cápsula, con cada dosis impresa en la etiqueta.</p>
+  <div class="cx-act">
+   <div class="cx-a cx-rv d1"><div class="rg"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42"/></svg><div class="nu"><b data-cn="225">225</b><small>mg</small></div></div><div class="tx"><small>El sostén</small><b>Semilla de calabaza</b><p>La base de casi toda fórmula para la próstata. Acompaña a la próstata y a los músculos que sostienen la vejiga.</p></div></div>
+   <div class="cx-a cx-rv d2"><div class="rg"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42"/></svg><div class="nu"><b data-cn="75">75</b><small>mg</small></div></div><div class="tx"><small>El descanso</small><b>L-teanina</b><p>El aminoácido del té verde asociado al sueño. Para que, cuando te acostás, la cabeza también descanse.</p></div></div>
+   <div class="cx-a cx-rv d3"><div class="rg"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42"/></svg><div class="nu"><b data-cn="50">50</b><small>mg</small></div></div><div class="tx"><small>La señal</small><b>Raíz de ortiga</b><p>La raíz, no la hoja. Acompaña la vejiga y esas ganas que aparecen de golpe.</p></div></div>
+   <div class="cx-a cx-rv d4"><div class="rg"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42"/></svg><div class="nu"><b data-cn="40">40</b><small>mg</small></div></div><div class="tx"><small>El flujo</small><b>Pygeum africanum</b><p>Corteza de un árbol africano usada hace décadas para acompañar el chorro y el vaciado.</p></div></div>
+   <div class="cx-a cx-rv d5"><div class="rg"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42"/></svg><div class="nu"><b data-cn="5">5</b><small>mg</small></div></div><div class="tx"><small>El mineral</small><b>Zinc</b><p>La próstata es uno de los tejidos con más zinc del cuerpo. Con los años, conviene no quedarse corto.</p></div></div>
+   <div class="cx-a cx-rv d6"><div class="rg"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42"/></svg><div class="nu"><b data-cn="3">3</b><small>mg</small></div></div><div class="tx"><small>El escudo</small><b>Licopeno</b><p>El pigmento rojo del tomate. Acompaña el cuidado de las células de la próstata.</p></div></div>
+   <div class="cx-a cx-rv d6 wd"><div class="rg"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42"/></svg><div class="nu"><b data-cn="12">12,5</b><small>mcg</small></div></div><div class="tx"><small>La base</small><b>Vitamina D3</b><p>Músculos, defensas y energía. Muchos hombres de más de 50 la tienen baja.</p></div></div>
+  </div>
+  <div class="cx-pil cx-rv"><span><b>7</b> activos</span><span><b>1</b> cápsula vegetal</span><span>Dosis impresa en la etiqueta</span><span>Elaborado en <b>Argentina</b></span></div>
+ </div></section>
+
+ <section class="cx-s cx-dk"><div class="cx-w cx-sp">
+  <div>
+   <p class="cx-ey cx-rv">La cuenta que nadie hace</p>
+   <h2>¿Cuántas veces te levantás <em>por noche?</em></h2>
+   <p class="cx-ld">Mové la barra y mirá lo que suma en un año.</p>
+   <div class="cx-sl2"><input type="range" id="cx-r" min="1" max="5" value="3" aria-label="Veces por noche"><div class="lb"><span>1</span><span>2</span><span>3</span><span>4</span><span>5+</span></div></div>
+   <div class="cx-out"><div><b id="cx-o1">1.095</b><span>veces por año que te levantás de la cama</span></div><div><b id="cx-o2">365</b><span>horas de sueño cortado por año</span></div></div>
+   <p class="cx-nq" id="cx-o3"></p>
+  </div>
+  <div>{%- if i_duerme -%}<img class="ph" src="{{ i_duerme | image_url: width: 1000 }}" alt="Hombre durmiendo de corrido" loading="lazy" width="1000" height="750">{%- endif -%}</div>
+ </div></section>
+
+ <section class="cx-s"><div class="cx-w cx-c">
+  <p class="cx-ey cx-rv">Qué esperar</p>
+  <h2 class="cx-rv">Lo que vas notando, <em>semana a semana.</em></h2>
+  <p class="cx-ld cx-rv">Una cápsula por día, todos los días. No es magia de un día para el otro: es constancia, y por eso un pote dura 2 meses.</p>
+  <div class="cx-tl" id="cx-tl"><span class="ln"></span>
+   <div class="cx-ti cx-rv">{%- if i_mesa -%}<img src="{{ i_mesa | image_url: width: 600 }}" alt="ControlDries con el mate a la mañana" loading="lazy" width="600" height="600">{%- endif -%}<div><small>Semana 1</small><b>Arrancás la rutina</b><h4>Una cápsula con el desayuno, y te olvidás.</h4><p>Con el mate o el café, siempre a la misma hora. Los activos empiezan a sumar desde el primer día: lo importante en esta etapa es no cortar.</p></div></div>
+   <div class="cx-ti cx-rv">{%- if i_duerme -%}<img src="{{ i_duerme | image_url: width: 600 }}" alt="Hombre durmiendo de corrido" loading="lazy" width="600" height="450">{%- endif -%}<div><small>Semana 3 · Día 21</small><b>Las noches se empiezan a alargar</b><h4>Menos levantadas, menos ganas de golpe.</h4><p>Es cuando la mayoría nota la diferencia: te levantás menos veces, el chorro sale más parejo y al otro día no andás arrastrando el cansancio.</p></div></div>
+   <div class="cx-ti cx-rv">{%- if i_cama -%}<img src="{{ i_cama | image_url: width: 600 }}" alt="Pareja durmiendo tranquila" loading="lazy" width="600" height="450">{%- endif -%}<div><small>Mes 2</small><b>Volvés a dormir de corrido</b><h4>Y ella también.</h4><p>La rutina ya es costumbre. Dormís más horas seguidas, salís sin pensar dónde queda el baño y la noche vuelve a ser para descansar. Para sostenerlo, seguí con el pote siguiente.</p></div></div>
+  </div>
+  <p class="cx-tn">Cada cuerpo es distinto y los tiempos pueden variar. Suplementa dietas insuficientes.</p>
+ </div></section>
+
+ <section class="cx-s cx-cr"><div class="cx-w cx-c">
+  <p class="cx-ey cx-rv">La diferencia</p>
+  <h2 class="cx-rv">No es uno más <em>del montón.</em></h2>
+  <p class="cx-ld cx-rv">Lo pusimos al lado de lo que se consigue en farmacias y en internet.</p>
+  <div class="cx-cm2 cx-rv">
+   <div class="hd"><div></div><div class="us">{%- if i_pote -%}<img src="{{ i_pote | image_url: width: 160 }}" alt="" width="54" height="54">{%- endif -%}ControlDries</div><div>Otros</div></div>
+   <div class="rw"><div>Cápsulas por día</div><div class="us"><i class="y">✓</i>1</div><div class="ot"><i class="n">✕</i>2 o 3</div></div>
+   <div class="rw"><div>Cuánto dura un pote</div><div class="us"><i class="y">✓</i>2 meses</div><div class="ot"><i class="n">✕</i>1 mes</div></div>
+   <div class="rw"><div>Algo para el descanso</div><div class="us"><i class="y">✓</i>L-teanina</div><div class="ot"><i class="n">✕</i>Nada</div></div>
+   <div class="rw"><div>Dosis en la etiqueta</div><div class="us"><i class="y">✓</i>Cada mg</div><div class="ot"><i class="n">✕</i>A veces</div></div>
+   <div class="rw"><div>Suscripción</div><div class="us"><i class="y">✓</i>Nunca</div><div class="ot"><i class="n">✕</i>A veces</div></div>
+   <div class="rw"><div>Para la gota de día</div><div class="us"><i class="y">✓</i>Bóxer PRO</div><div class="ot"><i class="n">✕</i>No</div></div>
+  </div>
+ </div></section>
+
+ <section class="cx-s" id="cx-test"><div class="cx-w cx-c">
+  <p class="cx-ey cx-rv">Test de 1 minuto</p>
+  <h2>¿Cómo está <em>tu próstata hoy?</em></h2>
+  <p class="cx-ld">Las 7 preguntas del cuestionario que usan los urólogos (IPSS). Pensá en el último mes.</p>
+  <div class="cx-q">
+   <div class="cx-bar"><i id="cx-qb"></i></div>
+   <div id="cx-qa"><div class="cx-qn" id="cx-qn"></div><div class="cx-qt" id="cx-qt"></div><div class="cx-op" id="cx-qo"></div></div>
+   <div class="cx-res" id="cx-qr"><div class="cx-qn">Tu puntaje</div><div class="sc" id="cx-qs"></div><div class="lv" id="cx-ql"></div><p id="cx-qp"></p><button class="cx-btn sm" type="button" data-go="top">Ver ControlDries Hombre</button><br><button class="bk" type="button" id="cx-qz">Hacer el test de nuevo</button></div>
+  </div>
+  <p class="cx-src">No es un diagnóstico. Ante síntomas moderados o severos, consultá con un urólogo.</p>
+ </div></section>
+
+ <section class="cx-s cx-cr"><div class="cx-w cx-sp">
+  <div class="cx-duo">
+   {%- if i_mesa -%}<img src="{{ i_mesa | image_url: width: 700 }}" alt="ControlDries Hombre" loading="lazy" width="700" height="875">{%- endif -%}
+   {%- if boxer.featured_image -%}<img src="{{ boxer.featured_image | image_url: width: 700 }}" alt="Bóxer PRO UltraDries" loading="lazy" width="700" height="875">{%- endif -%}
+   <span class="pl">+</span>
+  </div>
+  <div>
+   <p class="cx-ey cx-rv">Por dentro y por fuera</p>
+   <h2>La cápsula para la noche. <em>El Bóxer PRO para la gota.</em></h2>
+   <p class="cx-ld">Todos te venden algo para ir menos al baño. Nadie te resuelve la gota que se escapa después y mancha el pantalón. Nosotros sí: es lo que hacemos en UltraDries.</p>
+   <ul class="cx-bl">
+    <li><i>1</i><span><b>ControlDries Hombre</b>1 cápsula por día, de adentro.</span></li>
+    <li><i>2</i><span><b>Bóxer PRO</b>Se ve como un bóxer común y absorbe la gota desde el primer día.</span></li>
+   </ul>
+   <a class="cx-lk" href="/products/boxer-pro-absorcion">Ver el Bóxer PRO →</a>
+  </div>
+ </div></section>
+
+ <section class="cx-s"><div class="cx-w cx-sp rv">
+  <div>
+   <p class="cx-ey cx-rv">Para él, de vos</p>
+   <h2>Él no lo va a pedir. <em>Vos podés dar el primer paso.</em></h2>
+   <p class="cx-ld">Si sos la que escucha la cadena del baño a las 3 de la mañana, sabés que esto no es solo de él. Lo pedís acá, le llega a casa y arranca con una cápsula por día.</p>
+   <ul class="cx-bl">
+    <li><i>✓</i><span><b>Sin que tenga que hablar del tema</b>Le llega a casa y listo.</span></li>
+    <li><i>✓</i><span><b>Un pote le dura 2 meses</b>Una cápsula con el desayuno.</span></li>
+    <li><i>✓</i><span><b>Dudas, por WhatsApp</b>Te contesta una persona.</span></li>
+   </ul>
+   <button class="cx-btn sm" type="button" data-go="top">Regalárselo</button>
+  </div>
+  <div>{%- if i_pareja -%}<img class="ph" src="{{ i_pareja | image_url: width: 1000 }}" alt="Pareja con ControlDries Hombre" loading="lazy" width="1000" height="1000">{%- endif -%}</div>
+ </div></section>
+
+ <section class="cx-s"><div class="cx-w cx-vd">
+  <div class="cx-rv"><div class="cx-vw"><video id="cx-vid" src="VIDEO_URL" playsinline muted loop autoplay preload="metadata"></video><button type="button" id="cx-snd">🔊 Activar sonido</button></div></div>
+  <div>
+   <p class="cx-ey cx-rv">Quiénes somos</p>
+   <h2 class="cx-rv">Detrás de ControlDries <em>hay una empresa de verdad.</em></h2>
+   <p class="cx-ld cx-rv">Somos UltraDries. Hacemos ropa interior para las pérdidas de orina y escuchamos todos los días a hombres y mujeres que no duermen de corrido. ControlDries Hombre nace de ahí: lo que nos pedían para acompañar desde adentro.</p>
+   <div class="cx-vg cx-rv">
+    <div><b>Depósito</b><span>propio, con stock y gente trabajando todos los días</span></div>
+    <div><b>Andreani</b><span>envíos a todo el país con número de seguimiento</span></div>
+    <div><b>+500</b><span>ventas en Mercado Libre de la marca</span></div>
+    <div><b>WhatsApp</b><span>te contesta una persona, no un robot</span></div>
+   </div>
+  </div>
+ </div></section>
+
+ <section class="cx-s cx-cr"><div class="cx-w cx-c">
+  <p class="cx-ey cx-rv">Preguntas frecuentes</p>
+  <h2 class="cx-rv">Todo lo que <em>nos preguntan</em></h2>
+  <div class="cx-fg cx-rv">
+   <h3>Sobre el producto</h3>
+   <details><summary>¿Qué es ControlDries Hombre?</summary><p>Un suplemento dietario en cápsulas vegetales para acompañar la próstata, la vejiga y el descanso. Trae 7 activos y se toma 1 cápsula por día.</p></details>
+   <details><summary>¿Es un medicamento?</summary><p>No. Es un suplemento dietario. No reemplaza ningún medicamento ni el tratamiento que te indicó tu médico.</p></details>
+   <details><summary>¿Qué trae cada cápsula?</summary><p>Semilla de calabaza 225 mg · L-teanina 75 mg · Raíz de ortiga 50 mg · Pygeum africanum 40 mg · Zinc 5 mg · Licopeno 3 mg · Vitamina D3 12,5 mcg. Todo impreso en la etiqueta.</p></details>
+   <details><summary>¿Para quién es?</summary><p>Para hombres adultos, sobre todo después de los 45-50, que se levantan de noche al baño, sienten que no vacían del todo o que el chorro sale flojo.</p></details>
+   <h3>Cómo se toma</h3>
+   <details><summary>¿Cómo y cuándo lo tomo?</summary><p>1 cápsula por día con el desayuno o la comida principal, con un vaso de agua. Siempre a la misma hora. No superes la dosis diaria.</p></details>
+   <details><summary>¿Cuándo voy a notar la diferencia?</summary><p>La mayoría lo nota en las primeras 3 semanas. Cada cuerpo es distinto: la clave es tomarlo todos los días sin cortar, por eso recomendamos el tratamiento de 4 meses.</p></details>
+   <details><summary>Tomo tamsulosina u otra medicación, ¿lo puedo tomar?</summary><p>Consultalo antes con tu médico o urólogo. Llevale la etiqueta: tiene cada ingrediente con su dosis.</p></details>
+   <details><summary>¿Le sirve si ya se le escapa la orina?</summary><p>El suplemento acompaña la próstata, la vejiga y el descanso. Para la gota o las pérdidas de todos los días, lo que funciona desde el primer día es el <a href="/products/boxer-pro-absorcion">Bóxer PRO</a>.</p></details>
+   <h3>Compra y envío</h3>
+   <details><summary>¿Cuánto me dura un pote?</summary><p>2 meses. Trae 60 cápsulas y se toma una por día. El pack de 4 meses trae 2 potes y el de 6 meses, 3.</p></details>
+   <details><summary>¿Tiene suscripción?</summary><p>No. Comprás una vez y listo, sin débitos automáticos. Si querés más, volvés a pedir.</p></details>
+   <details><summary>¿Cuánto tarda en llegar?</summary><p>Sale en 48 a 72 horas hábiles y llega en 5 a 10 días hábiles según tu zona, por Andreani y con número de seguimiento.</p></details>
+   <details><summary>¿Cómo puedo pagar?</summary><p>Con Mercado Pago, tarjeta de crédito o débito (Visa, Mastercard, Amex) y hasta 6 cuotas sin interés.</p></details>
+   <details><summary>¿Qué es la guía de regalo?</summary><p>Con los packs de 4 y 6 meses te mandamos por mail la guía digital «Dormí de corrido»: hábitos simples para la noche (qué tomar y qué no antes de dormir, horarios, ejercicios para el piso pélvico) que suman a la cápsula.</p></details>
+  </div>
+ </div></section>
+
+ <section class="cx-s"><div class="cx-w cx-fin">
+  <div>{%- if i_selfie -%}<img src="{{ i_selfie | image_url: width: 1000 }}" alt="Hombre con ControlDries Hombre" loading="lazy" width="1000" height="1000">{%- endif -%}</div>
+  <div>
+   <p class="cx-ey cx-rv">Empezá hoy</p>
+   <h2>Volvé a dormir <em>de corrido.</em></h2>
+   <p class="cx-ld">Una cápsula por día, un pote que dura 2 meses y ninguna suscripción. Elegí tu pack y te lo mandamos.</p>
+   <button class="cx-btn sm" type="button" data-go="top">Elegir mi pack</button>
+  </div>
+ </div></section>
+
+ <div class="cx-anm"><b>SUPLEMENTA DIETAS INSUFICIENTES. CONSULTE A SU MÉDICO Y/O FARMACÉUTICO.</b><br>Este producto no es un medicamento. Mantener fuera del alcance de los niños. Conservar en lugar fresco y seco.</div>
+ <div class="cx-stk" id="cx-stk"><div><b id="cx-sn"></b><span id="cx-sp"></span></div><button class="cx-btn" type="button" data-go="add">Agregar</button></div>
+</div>
+
+<script>
+(function(){
+var R=document.getElementById('cx');if(!R)return;
+var VID=+R.dataset.v,BASE=(+R.dataset.p||4999000)/100;
+function f(n){return '$'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+var PK=[{q:1,o:0,n:'Llevá 1',c:'60 cápsulas',s:'Para <b>2 meses</b>'},{q:2,o:30,n:'Pack 4 meses',c:'120 cápsulas',s:'Para <b>4 meses</b> · 2 potes',b:'Más elegido',g:1},{q:3,o:40,n:'Pack 6 meses',c:'180 cápsulas',s:'Para <b>6 meses</b> · 3 potes',b:'Mejor precio',y:1,g:1}];
+var sel=1,GV=9990;function tot(p){return BASE*p.q*(1-p.o/100)}
+var box=document.getElementById('cx-pk');
+box.innerHTML=PK.map(function(p,i){
+ return '<div class="cx-k" role="radio" tabindex="0" data-i="'+i+'">'+(p.b?'<span class="bd'+(p.y?' y':'')+'">'+p.b+'</span>':'')+'<div class="row"><span class="rd"></span><span class="nm"><b>'+p.n+' <span class="ch">'+p.c+'</span></b><small>'+p.s+' · '+f(tot(p)/(p.q*60))+' por día</small></span><span class="pr"><b>'+f(tot(p))+'</b>'+(p.o?'<s>'+f(BASE*p.q)+'</s>':'')+'</span></div>'+(p.g?'<div class="gf"><i></i><span><em>GRATIS</em>Guía digital «Dormí de corrido»</span><s>'+f(GV)+'</s></div>':'')+'</div>'}).join('');
+var ks=box.querySelectorAll('.cx-k');
+var bc=document.getElementById('cx-bc'),bvs=document.getElementById('cx-bv'),bl=document.getElementById('cx-bl'),bp=document.getElementById('cx-bp');
+function bpr(){if(!bvs||!bvs.options.length)return 0;return (+bvs.options[bvs.selectedIndex].dataset.p||0)/100}
+function upd(){var p=PK[sel],t=tot(p),ex=bc&&bc.checked?bpr():0,sv=BASE*p.q-t+(p.g?GV:0);ks.forEach(function(k,i){k.classList.toggle('on',i==sel);k.setAttribute('aria-checked',i==sel)});
+ if(bp)bp.textContent='+'+f(bpr());if(bl)bl.classList.toggle('on',!!(bc&&bc.checked));
+ document.getElementById('cx-add').textContent='Agregar al carrito · '+f(t+ex);
+ var v=document.getElementById('cx-sv');v.style.display=sv>0?'':'none';v.innerHTML='→ Te estás ahorrando <b>'+f(sv)+'</b> en este pedido';
+ document.getElementById('cx-sn').textContent=p.n+' · '+f(t);document.getElementById('cx-sp').textContent=p.c;}
+ks.forEach(function(k){function go(){sel=+k.dataset.i;upd()}k.addEventListener('click',go);k.addEventListener('keydown',function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();go()}})});
+if(bc){bc.addEventListener('change',upd);bvs.addEventListener('change',function(){bc.checked=true;upd()})}
+upd();
+function add(){var b=document.getElementById('cx-add');b.disabled=true;b.textContent='Agregando…';var it=[{id:VID,quantity:PK[sel].q}];if(bc&&bc.checked&&bvs.value)it.push({id:+bvs.value,quantity:1});
+ fetch('/cart/add.js',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({items:it})}).then(function(r){if(!r.ok)throw r;location.href='/cart'}).catch(function(){b.disabled=false;upd();alert('No pudimos agregarlo. Probá de nuevo.')})}
+document.getElementById('cx-add').addEventListener('click',add);
+R.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){if(b.dataset.go=='add'){add();return}box.scrollIntoView({behavior:'smooth',block:'center'})})});
+var vd=document.getElementById('cx-vid'),sn=document.getElementById('cx-snd');if(vd&&sn){sn.addEventListener('click',function(){vd.muted=!vd.muted;if(!vd.muted){vd.currentTime=0;vd.play()}sn.textContent=vd.muted?'🔊 Activar sonido':'🔇 Silenciar'})}
+function cnt(el){var n=+el.dataset.cn,t0=null,txt=el.textContent;if(!n)return;function st(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/1300),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=k<1?v:txt;if(k<1)requestAnimationFrame(st)}requestAnimationFrame(st)}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-cn]').forEach(cnt);io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+ R.querySelectorAll('.cx-rv,.cx-tl,.cx-st').forEach(function(x){io.observe(x)})}else{R.querySelectorAll('.cx-rv').forEach(function(x){x.classList.add('in')})}
+var sl=document.getElementById('cx-sl'),im=sl.querySelectorAll('img'),th=document.querySelectorAll('#cx-th button'),dt=document.getElementById('cx-dots');
+dt.innerHTML=Array.prototype.map.call(im,function(){return '<i></i>'}).join('');var ds=dt.querySelectorAll('i');
+function mk(i){th.forEach(function(x,j){x.classList.toggle('on',j==i)});ds.forEach(function(x,j){x.classList.toggle('on',j==i)})}
+th.forEach(function(b,i){b.addEventListener('click',function(){sl.scrollTo({left:i*sl.clientWidth,behavior:'smooth'})})});
+sl.addEventListener('scroll',function(){mk(Math.round(sl.scrollLeft/sl.clientWidth))},{passive:true});mk(0);
+var rg=document.getElementById('cx-r');function nx(){var n=+rg.value,a=n*365,h=Math.round(a*20/60);document.getElementById('cx-o1').textContent=a.toLocaleString('es-AR');document.getElementById('cx-o2').textContent=h.toLocaleString('es-AR');document.getElementById('cx-o3').textContent='Son '+Math.round(h/8)+' noches enteras por año, perdidas de a pedacitos.'}
+rg.addEventListener('input',nx);nx();
+var F=['Nunca','Menos de 1 de cada 5 veces','Menos de la mitad de las veces','La mitad de las veces','Más de la mitad de las veces','Casi siempre'];
+var Q=[['Vaciado','¿Con qué frecuencia sentiste que no vaciaste del todo la vejiga al terminar?',F],['Frecuencia','¿Con qué frecuencia tuviste que volver a orinar antes de que pasaran 2 horas?',F],['Intermitencia','¿Con qué frecuencia el chorro se cortó y volvió a arrancar?',F],['Urgencia','¿Con qué frecuencia te costó aguantar las ganas?',F],['Chorro','¿Con qué frecuencia el chorro salió con poca fuerza?',F],['Esfuerzo','¿Con qué frecuencia tuviste que hacer fuerza para empezar?',F],['Noche','¿Cuántas veces por noche te levantaste a orinar, en promedio?',['Ninguna','1 vez','2 veces','3 veces','4 veces','5 o más']]];
+var qi=0,sc=0;
+function sq(){var q=Q[qi];document.getElementById('cx-qb').style.width=(qi/7*100)+'%';document.getElementById('cx-qn').textContent='Pregunta '+(qi+1)+' de 7 · '+q[0];document.getElementById('cx-qt').textContent=q[1];
+ var o=document.getElementById('cx-qo');o.innerHTML=q[2].map(function(t,i){return '<button type="button" data-v="'+i+'">'+t+'</button>'}).join('');
+ o.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){sc+=+b.dataset.v;qi++;qi<7?sq():res()})})}
+function res(){document.getElementById('cx-qb').style.width='100%';document.getElementById('cx-qa').style.display='none';document.getElementById('cx-qr').style.display='block';
+ document.getElementById('cx-qs').textContent=sc+' / 35';var l=document.getElementById('cx-ql'),p=document.getElementById('cx-qp');
+ if(sc<=7){l.textContent='Síntomas leves';l.style.cssText='background:#dcf1e8;color:#2f604d';p.textContent='Estás en el rango leve. Es el mejor momento para cuidarte con una rutina simple: una cápsula por día.'}
+ else if(sc<=19){l.textContent='Síntomas moderados';l.style.cssText='background:#fdf0d5;color:#7a5a12';p.textContent='Estás en el rango moderado. Te recomendamos consultar con un urólogo. ControlDries Hombre puede acompañar tu rutina, pero no reemplaza esa consulta.'}
+ else{l.textContent='Síntomas severos';l.style.cssText='background:#fde2e0;color:#8a2a22';p.textContent='Tu puntaje está en el rango severo. Antes de cualquier suplemento, consultá con un urólogo y llevale este resultado.'}}
+document.getElementById('cx-qz').addEventListener('click',function(){qi=0;sc=0;document.getElementById('cx-qa').style.display='';document.getElementById('cx-qr').style.display='none';sq()});sq();
+var stk=document.getElementById('cx-stk'),ab=document.getElementById('cx-add');
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){stk.classList.toggle('on',!e[0].isIntersecting&&e[0].boundingClientRect.top<0)}).observe(ab)}
+})();
+</script>
+
+{% schema %}
+{"name":"ControlDries Hombre","settings":[]}
+{% endschema %}
