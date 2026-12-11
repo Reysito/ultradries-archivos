@@ -397,7 +397,7 @@
 .cx-u.on .cx-u-r:after{content:"";position:absolute;inset:3px;border-radius:50%;background:#14273f;animation:cxPop .25s ease}
 .cx-u-n{flex:1;min-width:0;line-height:1.25}
 .cx-u-n b{font:800 18px Inter;color:#14273f;margin-right:5px}
-.cx-u-n em{font-style:normal;display:inline-block;vertical-align:2px;font:800 10.5px Inter;color:#14273f;background:#e3e9f2;border-radius:5px;padding:2px 7px}
+.cx-u-n em{font-style:normal;display:inline-block;vertical-align:2px;font:800 11px Inter;color:#1f7a45;background:#e9f5ef;border:1.5px solid #c9e6d7;border-radius:99px;padding:2px 9px;white-space:nowrap}
 .cx-u-n small{display:block;font:600 12.5px Inter;color:#5a637a;margin-top:3px}
 .cx-u-p{text-align:right;white-space:nowrap;line-height:1.15}
 .cx-u-p b{display:block;font:900 20px Inter;color:#14273f}
@@ -474,7 +474,7 @@
      <li><span><b>Sin ganas de golpe:</b> manejás, vas a la cancha o a un cumpleaños sin calcular dónde está el baño.</span></li>
      <li><span><b>Noches de corrido:</b> te levantás menos y, con L-teanina, la cabeza también descansa.</span></li>
      <li><span><b>Una sola cápsula por día.</b> Un pote dura 2 meses, sin suscripción ni débitos automáticos.</span></li>
-     <li><span>Resultados visibles en 21 días.</span></li>
+     <li><span><b>Resultados visibles en 21 días.</b></span></li>
     </ul>
    <div class="cx-pkt">Elegí tu pack</div>
     <div class="cx-6c">💳 <b>6 CUOTAS SIN INTERÉS</b> en todos los packs</div>
@@ -729,7 +729,7 @@ var GIM=GI?'<img src="'+GI+'" alt="" width="30" height="30">':'📘';
 var box=document.getElementById('cx-pk');box.classList.add('k4');
 box.innerHTML=PK.map(function(p,i){var t=tot(p);
  return '<div class="cx-u" role="radio" tabindex="0" data-i="'+i+'">'+(p.t?'<span class="cx-u-tg"><i>'+p.t+'</i></span>':'')
- +'<div class="cx-u-tp"><span class="cx-u-r"></span><div class="cx-u-n"><b>'+p.n+'</b><em>'+p.c+'</em><small>'+(p.q*60)+' cápsulas · Para '+p.m+' meses</small></div><div class="cx-u-p"><b>'+f(t)+'</b>'+(p.o?'<s>'+f(BASE*p.q)+'</s>':'')+'<small>'+f(t/(p.q*60))+' por día</small></div></div>'
+ +'<div class="cx-u-tp"><span class="cx-u-r"></span><div class="cx-u-n"><b>'+p.n+'</b><em>'+f(t/(p.q*60))+' por día</em><small>'+(p.q*60)+' cápsulas · Para '+p.m+' meses</small></div><div class="cx-u-p"><b>'+f(t)+'</b>'+(p.o?'<s>'+f(BASE*p.q)+'</s>':'')+'</div></div>'
  +(p.ex?'<div class="cx-u-ex">'+p.ex.map(function(e){return '<p>✓ '+e+' · <b>GRATIS</b></p>'}).join('')+'</div>':'')
  +(p.g?'<div class="cx-u-gf"><span class="ic">'+GIM+'</span><span class="t">🎁 Guía «Dormí de corrido» · GRATIS</span><s>'+f(GVAL)+'</s></div>'
    :(GV?'<div class="cx-u-add"><span class="ck"></span><span class="ic">'+GIM+'</span><span class="t">+ Agregá la Guía «Dormí de corrido»<small>Gratis en los packs de 4 y 6 meses</small></span><span class="pr"><b>'+f(GP)+'</b></span></div>':''))
