@@ -562,7 +562,7 @@
 .cx-vs{max-width:640px;margin:26px auto 0;text-align:center}
 .cx-vs .pr,.cx-vs .hd,.cx-vs .rw{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
 .cx-vs .pr{align-items:end;margin-bottom:-2px;position:relative;z-index:2}
-.cx-vs .pr img{width:88%;max-width:120px;height:auto;aspect-ratio:1;object-fit:contain;margin:0 auto;display:block;mix-blend-mode:multiply}
+.cx-vs .pr img{width:88%;max-width:120px;height:auto;aspect-ratio:1;object-fit:contain;margin:0 auto;display:block;border-radius:12px;background:#fff;box-shadow:0 6px 16px rgba(20,39,63,.10)}
 .cx-vs .pr .us img{width:100%;max-width:150px;mix-blend-mode:normal;border-radius:14px;background:#fff;box-shadow:0 8px 22px rgba(20,39,63,.18);margin-bottom:-14px;transform:rotate(-3deg)}
 .cx-vs .tb{background:#fff;border:1px solid #e3e7ed;border-radius:20px;box-shadow:0 14px 40px rgba(20,39,63,.08);padding:0 10px;position:relative}
 .cx-vs .hd>div{padding:20px 4px 14px;font:800 13px/1.15 'DM Sans';letter-spacing:.04em;color:var(--n);display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -583,7 +583,7 @@
 .cx-vs .rw{opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
 .cx-vs.in .rw{opacity:1;transform:none}
 .cx-vs.in .rw:nth-child(3){transition-delay:.1s}.cx-vs.in .rw:nth-child(4){transition-delay:.2s}.cx-vs.in .rw:nth-child(5){transition-delay:.3s}.cx-vs.in .rw:nth-child(6){transition-delay:.4s}
-@media(max-width:900px){.cx-vs .tb{padding:0 6px}.cx-vs .rw>div:first-child{font-size:13.5px;padding-left:6px}.cx-vs .hd>div{font-size:11.5px}.cx-vs .hd small{font-size:10px}.cx-vs .ck{width:30px;height:30px}}
+@media(max-width:900px){.cx-vs .tb{padding:0 6px}.cx-vs .rw>div:first-child{font-size:13.5px;padding-left:6px}.cx-vs .hd>div{font-size:11.5px}.cx-vs .hd small{font-size:10px}.cx-vs .hd .us{font-size:10.5px;letter-spacing:0;overflow-wrap:normal}.cx-vs .ck{width:30px;height:30px}}
 </style>
 
 <div class="cx" id="cx" data-v="{{ v.id }}" data-p="{{ v.price }}"{% if gd and gd.available %} data-gv="{{ gd.selected_or_first_available_variant.id }}" data-gp="{{ gd.price }}"{% endif %}>
