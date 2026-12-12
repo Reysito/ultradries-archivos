@@ -27,7 +27,7 @@
  {%- if s contains 'cdh_pote' -%}{%- assign i_pote = m.preview_image -%}{%- endif -%}
  {%- if s contains 'cdh_s_pareja' -%}{%- assign i_pareja = m.preview_image -%}{%- endif -%}
 {%- endfor -%}
-{%- assign gkeys = 'cdh_n1_,cdh_n2_,cdh_n3_,cdh_n4_,cdh_n5_,cdh_n6_,cdh_n7_' | split: ',' -%}
+{%- assign gkeys = 'cdh_n0_,cdh_n2_,cdh_n3_,cdh_n4_,cdh_n5_,cdh_n6_,cdh_n7_,cdh_n8_,cdh_n9_' | split: ',' -%}
 {%- capture galhtml -%}{%- for k in gkeys -%}{%- for m in product.media -%}{%- assign s2 = m.preview_image.src | append: '' -%}{%- if s2 contains k -%}<img src="{{ m.preview_image | image_url: width: 1000 }}" alt="{{ m.alt | default: product.title | escape }}" width="1000" height="1000">{%- break -%}{%- endif -%}{%- endfor -%}{%- endfor -%}{%- endcapture -%}
 {%- capture galth -%}{%- for k in gkeys -%}{%- for m in product.media -%}{%- assign s2 = m.preview_image.src | append: '' -%}{%- if s2 contains k -%}<button type="button" aria-label="Ver foto"><img src="{{ m.preview_image | image_url: width: 160 }}" alt="" loading="lazy" width="160" height="160"></button>{%- break -%}{%- endif -%}{%- endfor -%}{%- endfor -%}{%- endcapture -%}
 {%- assign boxer = all_products['boxer-pro-absorcion'] -%}
